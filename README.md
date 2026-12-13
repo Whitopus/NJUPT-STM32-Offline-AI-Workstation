@@ -7,7 +7,7 @@
 [![CI](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml/badge.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
 [![MCU](https://img.shields.io/badge/MCU-STM32F103C8T6%20(72MHz)-007EC6.svg)](knowledge/f103c8.json)
-[![Toolchain](https://img.shields.io/badge/Toolchain-Keil%20ARMCC%205.06u7%20%2F%20SPL-orange.svg)](tools/keil_build.py)
+[![Toolchain](https://img.shields.io/badge/Toolchain-Keil%20ARMCC%205.06u7%20%2F%20%E6%A0%87%E5%87%86%E5%BA%93SPL%20(%E9%9D%9EHAL)-orange.svg)](tools/keil_build.py)
 [![Tests](https://img.shields.io/badge/Host%20Tests-7%20Suites%20Passed-brightgreen.svg)](scripts/run_tests.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -36,6 +36,9 @@
 ---
 
 ## 💻 二、作者本机实测环境与三模型真实对比
+
+> [!NOTE]
+> **软件库前提说明**：本仓库全部 Keil 工程模板与 25 个 C 积木均基于 **STM32F10x 标准外设库（SPL，Standard Peripheral Library）** 编写，**不是 HAL 库**，也不依赖 STM32CubeMX（非常适合按江协科技 / 标准库路线备赛的同学；使用 HAL 库的同学可参考本仓的阶段卡流程、`oled_preview.py` 与硬件/仪器防坑文档）。
 
 | 维度 | 作者实考配置 | 说明 |
 |---|---|---|
