@@ -5,13 +5,13 @@
 **南京邮电大学（NJUPT）电赛校初选 · 单片机方向 · 90 分钟全断网 AI 嵌入式工程工作站**
 
 [![CI](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml/badge.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
 [![MCU](https://img.shields.io/badge/MCU-STM32F103C8T6%20(72MHz)-007EC6.svg)](knowledge/f103c8.json)
 [![Toolchain](https://img.shields.io/badge/Toolchain-Keil%20ARMCC%205.06u7%20%2F%20SPL-orange.svg)](tools/keil_build.py)
 [![Tests](https://img.shields.io/badge/Host%20Tests-7%20Suites%20Passed-brightgreen.svg)](scripts/run_tests.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[背景与战绩](#-一背景与痛点为什么做这套工作站) · [本机实测环境](#-二作者本机实测环境完全透明) · [多板型适配](#-三不同硬件形态的零痛点适配) · [架构与闭环](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [积木与防烧铁律](#-六核心积木库防烧铁律与仓库导览)
+[背景与战绩](#-一背景与痛点为什么做这套工作站) · [本机与三模型实测](#-二作者本机实测环境与三模型真实对比) · [多板型适配](#-三不同硬件形态的零痛点适配) · [架构与闭环](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [真题汇编与防烧铁律](#-六核心积木库真题汇编与防烧铁律)
 
 </div>
 
@@ -35,13 +35,25 @@
 
 ---
 
-## 💻 二、作者本机实测环境（完全透明）
+## 💻 二、作者本机实测环境与三模型真实对比
 
 | 维度 | 作者实考配置 | 说明 |
 |---|---|---|
 | **硬件实物** | **`STM32F103C8T6` 蓝板 + 830 孔面包板 + 散件手动拼装** | **非固定成品学习板**；0.96" 4 针白色 OLED 直插 `PB8/PB9`（物理遮挡 `PB3~PB7`）；配 `ST-Link V2`、`CH340`、4 脚直插共阳 RGB、`HC-SR04`、`V225` DHT11、有源/无源蜂鸣器、`MH` 4×4 矩阵键盘等 |
-| **开发与编译** | Windows 11 + Keil MDK 5（`ARMCC 5.06u7` / SPL）+ Python 3.12 | `keil_build.py` 支持 `KEIL_UV4` 环境变量及常见盘符自动探测 |
-| **离线 AI** | **Bionic / LM Studio + `Qwen4-35B-A3B-UD-Q4_K_M`** | 实测参数：`contextLength = 65536`，`reasoning.budgetTokens = 4096`；亦兼容任意支持终端调用的本地 Agent（Claude Code / Codex / Cursor 等） |
+| **PC 算力平台** | `Intel Core Ultra 9 275HX` (24C24T) + **`32 GB DDR5-6400`** + **`RTX 5070 Ti Laptop (12 GB VRAM)`** + 1 TB NVMe SSD | Windows 11 + Keil MDK 5 (`ARMCC 5.06u7`) + Python 3.12 |
+| **离线 AI 客户端** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | 实测参数：`ctx=65536`、`budgetTokens=4096`、`cpuExpertRatio=0.82`、KV `q8_0`、MTP `max=3`；亦兼容任意支持终端调用的 Agent |
+
+### 本机 Bionic 三模型真实日志对比（3,100+ 轮实测，仅作参考）
+
+| 模型（量化） | 架构 | 加载耗时 | Prompt / Decode（中位数） | 资源占用与评价 |
+|---|---|---|---|---|
+| **`Qwen4-35B-A3B`** (`UD-Q4_K_M`) | MoE (35B / 3B激活) | **10.0 s** | **199.9** / **49.3 tok/s**（峰值 67.3） | **考场主力**：MTP 接受率 **48.6%**，VRAM `~11.2/12 GB`、RAM `~80%`；12/10–13 Keil 单次 0E0W 率 **81.9%**（59/72） |
+| **`Qwen3.6-35B-A3B`** (`UD-Q4_K_M`) | MoE (35B / 3B激活) | 17.0 s | 187.3 / 49.1 tok/s | 速度接近 Qwen4，但加载慢约 70%，复杂排版遵循度略弱 |
+| **`Qwen3.8-27B`** (`Q4_K_M`) | Dense (27B) | 11.0 s | 51.0 / **9.3 tok/s** | 超 12 GB 显存拆半落内存后受限于 DDR5 带宽，速度仅 MoE 的 **1/5** |
+
+> 🔗 **快捷跳转与调参指南**：
+> - **[📊 完整本机实测报告与不同电脑配置选型指南](docs/MODEL_BENCHMARK_AND_PC_GUIDE.md)**（含 6GB/8GB/12GB/16GB+ 显存分档推荐参数）
+> - [Qwen4 GitHub](https://github.com/QwenLM/Qwen4) · [Unsloth Qwen4-35B-A3B GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [Unsloth 本地部署指南](https://unsloth.ai/docs/models/qwen4) · [LM Studio](https://lmstudio.ai) · [Bionic 文档](https://lmstudio.ai/docs/bionic)
 
 ---
 
@@ -94,7 +106,7 @@ flowchart LR
   git clone https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation.git
   cd NJUPT-STM32-Offline-AI-Workstation
   ```
-- **新手直接下载**：前往右侧 **[Releases (v1.0.0)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)** 下载完整源码 ZIP 解压即可。
+- **新手直接下载**：前往右侧 **[Releases (v1.1.0)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)** 下载完整源码 ZIP 解压即可。
 
 ### Step 2：安装依赖并验证本地回归（无需 Keil 也能跑通）
 ```bash
@@ -127,7 +139,9 @@ python -X utf8 verify_step.py
 
 ---
 
-## 🧰 六、核心积木库、防烧铁律与仓库导览
+## 🧰 六、核心积木库、真题汇编与防烧铁律
+
+> 📚 **考纲与真题直达**：**[南京邮电大学电赛校初选考试范围与历年真题汇编（2024–2027）](docs/PAST_EXAMS_AND_SYLLABUS.md)**（含官方 9 大考察范围、2024/2025/2026 评分标准表与原图、以及 2027 实战复盘）
 
 ### 25 个防坑 SPL C 积木（`modules/contest-kit/`）
 
@@ -166,7 +180,7 @@ NJUPT-STM32-Offline-AI-Workstation/
 ├── tools/                   # 开题、OLED预览、硬件审计、自动接线单、Keil编译工具
 ├── knowledge/               # 芯片约束、散件档案、实验室仪器、OLED布局规范
 ├── bionic/                  # 离线 AI 客户端配置与 Router Skill
-├── docs/                    # 2027 实战复盘、多板型与扩展适配指南
+├── docs/                    # 2027 实战复盘、多板型适配、三模型基准、考纲与真题汇编
 ├── tests/                   # 7 套宿主回归测试（含 MSVC C 积木行为测试）
 ├── scripts/run_tests.py     # 一键全量测试入口
 └── CONTEST_PLAYBOOK.md      # 90 分钟考场一页纸流程卡
@@ -178,6 +192,6 @@ NJUPT-STM32-Offline-AI-Workstation/
 
 ## 📦 七、Releases 下载、许可与合规声明
 
-- **Releases 资产**：[Releases 页面](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases) 提供完整源码包与轻量考前速查包 `NJUPT-STM32-Contest-CheatSheet-v1.0.0.zip`（含一页纸流程卡、硬件/仪器防烧档案、复盘与适配指南）。
+- **Releases 资产**：[Releases 页面](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases) 提供完整源码包与轻量考前速查包 `NJUPT-STM32-Contest-CheatSheet-v1.1.0.zip`（含一页纸流程卡、硬件/仪器防烧档案、考纲真题汇编、三模型调参指南与多板型适配指南）。
 - **开源协议**：本项目自研工具、积木与文档采用 [MIT License](LICENSE)；第三方库（ST SPL / ARM CMSIS 等）归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - **合规声明**：本项目仅用于**校内电赛合规离线备赛与嵌入式工程学习**，请严格遵守当届竞赛组委会关于自带模板与离线工具的参赛规定。
