@@ -108,7 +108,12 @@
   </picture>
 </p>
 
+<details>
+<summary><b>🖼️ 点击展开：内置 10 套 OLED 排版蓝图 1:1 像素级预览</b></summary>
+
 ![OLED 排版蓝图预览](examples/oled_blueprints_sheet.png)
+
+</details>
 
 ---
 
