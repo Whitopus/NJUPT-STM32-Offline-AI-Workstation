@@ -3,6 +3,9 @@
 > [!NOTE]
 > **软件库前提说明**：本仓库全部工程模板与 25 个 C 积木均基于 **STM32F10x 标准外设库（SPL）** 编写，**非 HAL 库**，不可直接混用 HAL API；使用 HAL 库的同学可仅借鉴本仓的阶段卡流程、`oled_preview.py` 与硬件/仪器防烧文档。
 
+> [!WARNING]
+> **换屏须知（默认 0.96" 4 针白色 SSD1306 OLED）**：本仓默认绑定 `SSD1306` 驱动、`128×64` 单色白色、4 针软件 I²C（`SCL=PB8`, `SDA=PB9`）、7 位地址 `0x3C`（写地址 `0x78`）。**若有意更换其他屏幕**（如 1.3" `SH1106`、7 针 SPI OLED、黄蓝双色屏、TFT/LCD 或更改 I²C 引脚），请自行调整 `templates/f103c8-spl/Hardware/OLED.c/.h`、`modules/contest-kit/OledUi.c/.h`、`tools/oled_preview.py` 与 `knowledge/my-hardware.md`。
+
 本工作站默认按作者实考的 **「STM32F103C8T6 最小系统板 + 面包板散件拼装（OLED 直插 PB8/PB9 遮挡 PB3~PB7）」** 配置。如果你使用的是**飞线 OLED**、**一体化学习板**或**大容量 F103 开发板**，只需 1 分钟即可完成无缝适配。
 
 ---

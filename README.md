@@ -2,7 +2,7 @@
 
 # NJUPT-STM32-Offline-AI-Workstation
 
-**南京邮电大学（NJUPT）电赛校初选 · 单片机方向 · 90 分钟全断网 AI 嵌入式工程工作站**
+**面向端侧离线本地部署小模型的南京邮电大学（NJUPT）电赛校初选 · 单片机方向 · 全标准库（SPL，非 HAL）工程工作站**
 
 [![CI](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml/badge.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
@@ -11,27 +11,38 @@
 [![Tests](https://img.shields.io/badge/Host%20Tests-7%20Suites%20Passed-brightgreen.svg)](scripts/run_tests.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[背景与战绩](#-一背景与痛点为什么做这套工作站) · [本机与三模型实测](#-二作者本机实测环境与三模型真实对比) · [多板型适配](#-三不同硬件形态的零痛点适配) · [架构与闭环](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [真题汇编与防烧铁律](#-六核心积木库真题汇编与防烧铁律)
+[核心功能与痛点](#-一核心功能性专为端侧离线本地部署小模型打造) · [本机与三模型实测](#-二作者本机实测环境与三模型真实对比) · [OLED 与多板型适配](#-三硬件形态适配与-096-白色-oled-硬性参数) · [闭环架构](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [真题汇编与防烧铁律](#-六核心积木库真题汇编与防烧铁律)
 
 </div>
 
 ---
 
-## 🎯 一、背景与痛点：为什么做这套工作站？
+## 🎯 一、核心功能性：专为「端侧离线本地部署小模型」打造
 
-**南京邮电大学电赛校初选（单片机方向）** 采用 **90 分钟全断网** 实操考核：选手需在单份综合程序中同时完成 OLED 显示、按键/矩阵键盘、RGB 声光指示、串口协议与传感器/波形测量，并现场接入实验室示波器、信号发生器实测精度。
+本仓库是一套**专为消费级笔记本上的端侧离线本地部署小模型（如 8B～35B MoE 量化模型）**设计的 `STM32F103` 标准库（SPL）受控工程脚手架。它通过外部确定性工具链与分阶段上下文隔离，弥补端侧小模型在**90 分钟全断网考场**中容易出现的幻觉、长程遗忘与引脚撞车问题，让端侧小模型也能稳定交付 `0 Error / 0 Warning` 的可烧录综合程序。
 
-在断网环境下**裸用本地 AI 写嵌入式代码**，通常会踩中 4 类致命坑：
-1. **瞎编 API / 混用驱动**：混用 `OLED_ShowString` 与显存缓冲、编造 `Serial_Printf`；
-2. **OLED 排版溢出与重叠**：字宽算错导致计时器与标题撞车、中文乱码或越界；
-3. **硬件冲突与缺失外设幻觉**：忘记初始化按键通道、或给 `STM32F103C8T6` 编造根本不存在的片内 `DAC` / `TIM6`；
-4. **实验室仪器与散件烧板**：信号发生器忘切 `High-Z` 导致 5V 倒灌烧引脚、共阳 RGB 单电阻串 COM 导致白灯变红。
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><b>🧠 端侧小模型友好</b><br/><sub>分阶段卡 + 新会话逐题隔离<br/>大幅降低 8B～35B 模型幻觉</sub></td>
+    <td align="center" width="33%"><b>🛡️ 25 个标准库积木 + 7 道门禁</b><br/><sub>纯 SPL（非 HAL）· 静态审计<br/>Keil 单次 0E0W 率达 81.9%</sub></td>
+    <td align="center" width="33%"><b>🏆 2027 实考验证</b><br/><sub>90 分钟全断网任务 1～3 满分<br/>考后已补齐 <code>WaveGen</code> 方案</sub></td>
+  </tr>
+</table>
 
-本工作站把 **“让 AI 自由发挥”** 改造成 **“阶段卡约束 + 像素级预览 + 静态硬门禁 + 自动接线单”** 的受控工程流水线。
+### ❌ 端侧小模型 / 考场痛点 vs ✅ 本仓库如何根治
+
+| 考场与端侧小模型痛点 | 本仓库核心功能 | 具体解决机制 |
+|---|---|---|
+| **瞎编 API / 混用驱动** | 25 个防坑 SPL 积木 + `KIT_API.md` | 统一提供 `OledUi` / `SerialFmt` / `CmdParser` 等标准库积木，禁用 `OLED_ShowString` 混用与无中生有的 `Serial_Printf` |
+| **OLED 排版溢出重叠 / 中文乱码** | `oled_preview.py --strict` + 自动字模 | 编码前先做 1:1 像素级碰撞与越界预审，`gen_oled_font/icon.py` 自动生成 16×16 字模与矢量图标 |
+| **引脚撞车 / 漏初始化 / 幻觉外设** | `stm32_hw_audit.py` 静态硬门禁 | 自动拦截 `SWD/JTAG/PB2/PC14`、OLED 遮挡脚、漏 `Key_InitChannel`、DMA/TIM 冲突及 `C8` 不存在的片内 `DAC/TIM6` |
+| **90 分钟高压调试失控 / 脏缓存误导** | `verify_step.py` 隔离快照联编 | 隔离拷贝源码调 Keil ARMCC 5.06u7 编译，强制 `0 错 0 警 + 硬件审计 + 接线单` 三位一体门禁 |
+| **考场接线混乱 / 烧板风险** | `wiring_guide.py` + 实验室防烧档案 | 编译审计全绿后自动生成实物接线单 `WIRING.md`，内附 `DG1032Z` 切 `High-Z`、共阳 RGB 分阻等 8 条防烧红线 |
+| **盲选模型卡成 PPT / 无限思考超时** | 3,100+ 轮真机基准与调参指南 | 实测对比 `Qwen4` / `Qwen3.6` / `Qwen3.8`，给出 `reasoning.budgetTokens` 封顶与 6GB～24GB+ 显存分档配置 |
 
 > [!IMPORTANT]
 > **2027 届南邮校初选实考战绩**：
-> 在 90 分钟全断网考场中，本工作站配合本地 `Qwen4-35B-A3B` 完成 **任务 1～3 一次编译通过且全部满分**；针对任务 4 暴露的“F103C8 无片内 DAC”缺口，考后已补齐 **`WaveGen` 任意波形发生器**（`TIM3 PA6` PWM+RC / 外置 SPI DAC）与 **`HW_MCU_MISSING_PERIPH` 静态硬门禁**。详见 [2027 校初选实战复盘](docs/2027-NJUPT-Retrospective.md)。
+> 在 90 分钟全断网考场中，本工作站配合端侧 `Qwen4-35B-A3B` 完成 **任务 1～3 一次编译通过且全部满分**；针对任务 4 暴露的“F103C8 无片内 DAC”缺口，考后已补齐 **`WaveGen` 任意波形发生器**（`TIM3 PA6` PWM+RC / 外置 SPI DAC）与 **`HW_MCU_MISSING_PERIPH` 静态硬门禁**。详见 [2027 校初选实战复盘](docs/2027-NJUPT-Retrospective.md)。
 
 ---
 
@@ -42,17 +53,17 @@
 
 | 维度 | 作者实考配置 | 说明 |
 |---|---|---|
-| **硬件实物** | **`STM32F103C8T6` 蓝板 + 830 孔面包板 + 散件手动拼装** | **非固定成品学习板**；0.96" 4 针白色 OLED 直插 `PB8/PB9`（物理遮挡 `PB3~PB7`）；配 `ST-Link V2`、`CH340`、4 脚直插共阳 RGB、`HC-SR04`、`V225` DHT11、有源/无源蜂鸣器、`MH` 4×4 矩阵键盘等 |
+| **硬件实物** | **`STM32F103C8T6` 蓝板 + 830 孔面包板 + 散件手动拼装** | **非固定成品学习板**；0.96" 4 针白色 OLED 直插 `PB8/PB9`（物理遮挡 `PB3～PB7`）；配 `ST-Link V2`、`CH340`、4 脚直插共阳 RGB、`HC-SR04`、`V225` DHT11、有源/无源蜂鸣器、`MH` 4×4 矩阵键盘等 |
 | **PC 算力平台** | `Intel Core Ultra 9 275HX` (24C24T) + **`32 GB DDR5-6400`** + **`RTX 5070 Ti Laptop (12 GB VRAM)`** + 1 TB NVMe SSD | Windows 11 + Keil MDK 5 (`ARMCC 5.06u7`) + Python 3.12 |
-| **离线 AI 客户端** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | 实测参数：`ctx=65536`、`budgetTokens=4096`、`cpuExpertRatio=0.82`、KV `q8_0`、MTP `max=3`；亦兼容任意支持终端调用的 Agent |
+| **端侧离线 AI** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | 实测参数：`ctx=65536`、`budgetTokens=4096`、`cpuExpertRatio=0.82`、KV `q8_0`、MTP `max=3`；亦兼容任意支持终端调用的 Agent |
 
 ### 本机 Bionic 三模型真实日志对比（3,100+ 轮实测，仅作参考）
 
-| 模型（量化） | 架构 | 加载耗时 | Prompt / Decode（中位数） | 资源占用与评价 |
-|---|---|---|---|---|
-| **`Qwen4-35B-A3B`** (`UD-Q4_K_M`) | MoE (35B / 3B激活) | **10.0 s** | **199.9** / **49.3 tok/s**（峰值 67.3） | **考场主力**：MTP 接受率 **48.6%**，VRAM `~11.2/12 GB`、RAM `~80%`；12/10–13 Keil 单次 0E0W 率 **81.9%**（59/72） |
-| **`Qwen3.6-35B-A3B`** (`UD-Q4_K_M`) | MoE (35B / 3B激活) | 17.0 s | 187.3 / 49.1 tok/s | 速度接近 Qwen4，但加载慢约 70%，复杂排版遵循度略弱 |
-| **`Qwen3.8-27B`** (`Q4_K_M`) | Dense (27B) | 11.0 s | 51.0 / **9.3 tok/s** | 超 12 GB 显存拆半落内存后受限于 DDR5 带宽，速度仅 MoE 的 **1/5** |
+| 模型 | 架构 | 加载 | Prefill | Decode | 实测结论 |
+|---|---|---:|---:|---:|---|
+| **`Qwen4-35B-A3B`**<br/><sub>`UD-Q4_K_M`</sub> | MoE<br/><sub>35B / 3B激活</sub> | **10.0 s** | **199.9** tok/s | **49.3** tok/s<br/><sub>峰值 67.3</sub> | **考场主力**：MTP 接受率 **48.6%**，VRAM `~11.2/12 GB`、RAM `~80%`；Keil 单次 0E0W 率 **81.9%** |
+| **`Qwen3.6-35B-A3B`**<br/><sub>`UD-Q4_K_M`</sub> | MoE<br/><sub>35B / 3B激活</sub> | 17.0 s | 187.3 tok/s | 49.1 tok/s | 速度接近 Qwen4，但加载慢约 70%，复杂排版遵循度略弱 |
+| **`Qwen3.8-27B`**<br/><sub>`Q4_K_M`</sub> | Dense<br/><sub>27B 密集</sub> | 11.0 s | 51.0 tok/s | **9.3** tok/s | 超 12 GB 显存拆半落内存后受限于 DDR5 带宽，速度仅 MoE 的 **1/5** |
 
 > 🔗 **快捷跳转与调参指南**：
 > - **[📊 完整本机实测报告与不同电脑配置选型指南](docs/MODEL_BENCHMARK_AND_PC_GUIDE.md)**（含 6GB/8GB/12GB/16GB+ 显存分档推荐参数）
@@ -60,23 +71,26 @@
 
 ---
 
-## 🧩 三、不同硬件形态的零痛点适配
+## 🧩 三、硬件形态适配与 0.96" 白色 OLED 硬性参数
 
-无论你是**面包板散件党**、**飞线连接党**还是**一体化学习板用户**，均可通过 `board_profiles/` 一键切换硬件规则，**无需改动一行核心工具代码**（完整教程见 [多板型与扩展适配指南](docs/ADAPTATION_GUIDE.md)）：
+> [!WARNING]
+> **默认屏幕参数约定（换屏必看）**：本仓库所有显示驱动与排版预审工具**默认针对 0.96" 4 针白色 OLED** 设计。**使用者若有意更换其他屏幕**（如 1.3" `SH1106`、7 针 SPI OLED、黄蓝双色屏、TFT/LCD 彩屏或更改 I²C 引脚），**请自行调整** `templates/f103c8-spl/Hardware/OLED.c/.h`、`modules/contest-kit/OledUi.c/.h`、`tools/oled_preview.py` 与 `knowledge/my-hardware.md` 中的对应参数！
+
+| 默认屏幕参数项 | 本仓库固定约定 | 备注 |
+|---|---|---|
+| **驱动芯片** | `SSD1306` | 非 `SH1106`（SH1106 存在 2px 列偏移） |
+| **分辨率与色彩** | `128 × 64` 单色**白色** | 非黄蓝双色屏 / 非彩色 TFT |
+| **接口与引脚** | 4 针 **软件 I²C**（`VCC=3.3V`, `GND`, `SCL=PB8`, `SDA=PB9`） | 非 7 针 SPI |
+| **I²C 设备地址** | 7 位 `0x3C`（8 位写地址 `0x78`） | 部分模块背面丝印标 `0x78` |
+| **驱动与预审绑定** | `OledUi` 整帧双缓冲 + `oled_preview.py` `128×64` 校验 | 汉字 `16×16`、ASCII `6×8` / `8×16` |
+
+### 三类主控板形态一键适配（[完整适配指南](docs/ADAPTATION_GUIDE.md)）
 
 | 硬件形态 | 推荐配置文件 | 核心差异与适配动作 |
 |---|---|---|
-| **A. 最小系统板 + 面包板（直插 OLED）** | `njupt_breadboard_c8t6.json`（**默认**） | 零配置开用；自动保护被 OLED 遮挡的 `PB3~PB7` 与 `TIM4`，拦截 `C8` 缺失外设 |
-| **B. 一体化学习板 / 飞线 OLED 面包板** | `learning_board_c8t6.json` | 复制到根目录 `board_profile.json`：放开 `PB5~PB7` 与 `TIM4`，仍拦截 `SWD/JTAG/PB2` 与片内 DAC |
+| **A. 最小系统板 + 面包板（直插 OLED）** | `njupt_breadboard_c8t6.json`（**默认**） | 零配置开用；自动保护被 OLED 遮挡的 `PB3～PB7` 与 `TIM4`，拦截 `C8` 缺失外设 |
+| **B. 一体化学习板 / 飞线 OLED 面包板** | `learning_board_c8t6.json` | 复制到根目录 `board_profile.json`：放开 `PB5～PB7` 与 `TIM4`，仍拦截 `SWD/JTAG/PB2` 与片内 DAC |
 | **C. 大容量开发板（`STM32F103RCT6/ZET6`）** | `stm32f103rc_hd.json` | 复制到根目录 `board_profile.json`：放开片内 `DAC` 与 `TIM6/TIM7`，Keil 同步切换 `HD` 启动文件 |
-
-```text
-  作者同款面包板 OLED 物理遮挡区（直插 PB8/PB9 时生效）
-  ┌────────────────────────────────────────────────────────┐
-  │  PB9 (SDA)  PB8 (SCL)  [0.96" OLED 4针直插区]          │
-  │  PB7  PB6  PB5  PB4  PB3  ← 默认受保护禁止分配外设     │
-  └────────────────────────────────────────────────────────┘
-```
 
 <!-- 如需展示你自己的主板俯拍图，保存为 docs/assets/board_topview.jpg 并取消下行注释：
 ![主板与面包板俯拍图](docs/assets/board_topview.jpg)
@@ -86,16 +100,13 @@
 
 ## 🔄 四、系统架构与 90 分钟考场闭环
 
-```mermaid
-flowchart LR
-    A["1. start_exam.py<br/>一键建工程 + 按需拷积木"] --> B["2. PLAN (AI)<br/>oled_preview --strict 绿图 + 字模"]
-    B --> C["3. ARCH.md<br/>用户确认后落盘硬表"]
-    C --> D["4. DO (AI 逐题)<br/>只写指定任务，禁混底层API"]
-    D --> E["5. verify_step.py<br/>ARMCC 0错0警 + 硬件审计 + 接线单"]
-    E -->|发现Bug/改脚| F["FIX / REWIRE<br/>最小修复并重验"]
-    F --> E
-    E -->|全绿通过| G["上板烧录 & 示波器验收"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow_light.svg" />
+    <img alt="90 分钟全断网考场受控闭环架构图" src="docs/assets/workflow_dark.svg" width="100%" />
+  </picture>
+</p>
 
 ![OLED 排版蓝图预览](examples/oled_blueprints_sheet.png)
 
@@ -159,10 +170,10 @@ python -X utf8 verify_step.py
 <details>
 <summary><b>⚡ 点击展开：南邮同款散件 & 实验室仪器 8 条防烧铁律</b></summary>
 
-1. **共阳 RGB 禁止只在 `COM` 串 1 颗电阻**：红灯压降 ~1.9V 会钳死公共点，导致绿/蓝灯被抢灭、白灯变红；`R/G/B` 必须各串独立限流电阻。
+1. **共阳 RGB 禁止只在 `COM` 串 1 颗电阻**：红灯压降约 1.9V 会钳死公共点，导致绿/蓝灯被抢灭、白灯变红；`R/G/B` 必须各串独立限流电阻。
 2. **信号发生器 `DG1032Z` 必切 `High Z`**：`Utility → ChannelSet → OutputSet → Imped → High Z`，否则 `50Ω` 默认负载直连高阻 `PA4` 会导致电压翻倍，直接烧引脚！
 3. **信号发生器防负压设法**：用 `HiLevel = 3.0V`、`LoLev = 0.0V` 直推 STM32 单极性 ADC，入口串 `1kΩ` 保护电阻。
-4. **示波器 `MSO5104` 必开 `DC` 耦合**：测 0~3.3V 单极性波形选 `AC` 耦合会滤掉直流偏置，产生负压假象；核对 `1X / 10X` 探头衰减比。
+4. **示波器 `MSO5104` 必开 `DC` 耦合**：测 0～3.3V 单极性波形选 `AC` 耦合会滤掉直流偏置，产生负压假象；核对 `1X / 10X` 探头衰减比。
 5. **直流电源 `SPD3303X-E` 严禁误开 `Series` 串联模式**：必须确认 `Independent` 独立输出，空载调准电压限流再接板。
 6. **黑色 `V225` DHT11 丝印陷阱**：背面 `G N D V` 不是 `GND+V`，而是 `G=GND, N=NC, D=DATA, V=VCC`。
 7. **4×4 矩阵键盘倒拿反序**：黄色排针朝上为 `R1..R4 C1..C4`，朝下倒拿顺序完全相反，插线前务必认丝印。
@@ -178,7 +189,7 @@ python -X utf8 verify_step.py
 ```text
 NJUPT-STM32-Offline-AI-Workstation/
 ├── board_profiles/          # 多板型预设（面包板直插 / 学习板飞线 / 大容量RCT6）
-├── modules/contest-kit/     # 25 个防坑 C 积木源码
+├── modules/contest-kit/     # 25 个防坑标准库 SPL C 积木源码
 ├── templates/f103c8-spl/    # Keil MDK 5 (ARMCC 5.06u7 / SPL) 工程母版
 ├── tools/                   # 开题、OLED预览、硬件审计、自动接线单、Keil编译工具
 ├── knowledge/               # 芯片约束、散件档案、实验室仪器、OLED布局规范

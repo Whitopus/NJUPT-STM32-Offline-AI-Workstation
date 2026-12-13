@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6e7681"/>
+    </marker>
+    <marker id="arr-green-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2ea043"/>
+    </marker>
+    <marker id="arr-amber-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d29922"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="14" fill="#0d1117"/>
+  <text x="36" y="38" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">90 分钟全断网考场受控闭环架构</text>
+  <rect x="646" y="18" width="278" height="26" rx="13" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <text x="785" y="35" text-anchor="middle" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="12" font-weight="600" fill="#8b949e">STM32F103C8T6 · SPL 标准库 · 确定性护栏</text>
+  <line x1="290" y1="122" x2="349" y2="122" stroke="#6e7681" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="607" y1="122" x2="666" y2="122" stroke="#6e7681" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <path d="M 797 176 L 797 194 Q 797 200 789 200 L 171 200 Q 163 200 163 206 L 163 220" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <rect x="434" y="189" width="92" height="22" rx="11" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <text x="480" y="204" text-anchor="middle" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11" font-weight="600" fill="#8b949e">确认后开写</text>
+  <line x1="290" y1="278" x2="349" y2="278" stroke="#6e7681" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="607" y1="278" x2="666" y2="278" stroke="#2ea043" stroke-width="2.2" marker-end="url(#arr-green-dark)"/>
+  <path d="M 480 332 L 480 374 Q 480 380 472 380 L 420 380" fill="none" stroke="#d29922" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <path d="M 224 380 L 171 380 Q 163 380 163 372 L 163 336" fill="none" stroke="#d29922" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-amber-dark)"/>
+  <rect x="224" y="364" width="212" height="32" rx="16" fill="#271d0b" stroke="#d29922" stroke-width="1.5"/>
+  <text x="330" y="384" text-anchor="middle" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="12" font-weight="700" fill="#f2cc60">FIX / REWIRE · 最小修复 / 换脚</text>
+  <text x="536" y="376" text-anchor="middle" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11" font-weight="600" fill="#f2cc60">未通过 / 上板异常</text>
+  <rect x="36" y="68" width="254" height="108" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="42" y="69" width="242" height="3.5" rx="1.8" fill="#58a6ff"/>
+  <text x="52" y="94" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#58a6ff">STEP 01</text>
+  <text x="108" y="94" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 开题建仓</text>
+  <text x="52" y="119" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">start_exam.py</text>
+  <text x="52" y="143" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">一键生成工程 · 按需拷 25 积木</text>
+  <text x="52" y="162" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">自动注入考场路由与阶段卡</text>
+  <rect x="353" y="68" width="254" height="108" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="359" y="69" width="242" height="3.5" rx="1.8" fill="#a371f7"/>
+  <text x="369" y="94" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#a371f7">STEP 02</text>
+  <text x="425" y="94" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 全卷规划</text>
+  <text x="369" y="119" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">PLAN (AI)</text>
+  <text x="369" y="143" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">oled_preview --strict 像素预审</text>
+  <text x="369" y="162" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">自动导出字模 · 输出四表核对</text>
+  <rect x="670" y="68" width="254" height="108" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="676" y="69" width="242" height="3.5" rx="1.8" fill="#79c0ff"/>
+  <text x="686" y="94" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#79c0ff">STEP 03</text>
+  <text x="742" y="94" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 契约落盘</text>
+  <text x="686" y="119" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">ARCH.md</text>
+  <text x="686" y="143" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">人工核对签字确认</text>
+  <text x="686" y="162" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">锁定外设 · 引脚 · 列宽硬表</text>
+  <rect x="36" y="224" width="254" height="108" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="42" y="225" width="242" height="3.5" rx="1.8" fill="#39d353"/>
+  <text x="52" y="250" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#39d353">STEP 04</text>
+  <text x="108" y="250" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 逐题编码</text>
+  <text x="52" y="275" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">DO (新会话逐题)</text>
+  <text x="52" y="299" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">只实现当前指定任务</text>
+  <text x="52" y="318" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">统一 OledUi 与 SerialFmt</text>
+  <rect x="353" y="224" width="254" height="108" rx="12" fill="#271d0b" stroke="#d29922" stroke-width="1.8"/>
+  <rect x="359" y="225" width="242" height="3.5" rx="1.8" fill="#f0883e"/>
+  <text x="369" y="250" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#f0883e">STEP 05</text>
+  <text x="425" y="250" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 自动三门禁</text>
+  <text x="369" y="275" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">verify_step.py</text>
+  <text x="369" y="299" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">ARMCC 0错0警 · HW_AUDIT 门禁</text>
+  <text x="369" y="318" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">自动生成实物接线单 WIRING.md</text>
+  <rect x="670" y="224" width="254" height="108" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="676" y="225" width="242" height="3.5" rx="1.8" fill="#3fb950"/>
+  <text x="686" y="250" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="11" font-weight="700" fill="#3fb950">STEP 06</text>
+  <text x="742" y="250" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0f6fc">· 上板验收</text>
+  <text x="686" y="275" font-family="&quot;Cascadia Code&quot;, Consolas, &quot;JetBrains Mono&quot;, monospace" font-size="13" font-weight="700" fill="#e6edf3">烧录 &amp; 仪器实测</text>
+  <text x="686" y="299" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">按接线单通电防烧</text>
+  <text x="686" y="318" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="11.2" fill="#8b949e">示波器与信号源实测精度</text>
+  <rect x="611.5" y="248" width="54" height="20" rx="10" fill="#0f291e" stroke="#2ea043" stroke-width="1"/>
+  <text x="638.5" y="262" text-anchor="middle" font-family="&quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, system-ui, sans-serif" font-size="10" font-weight="700" fill="#56d364">全绿通过</text>
+</svg>
