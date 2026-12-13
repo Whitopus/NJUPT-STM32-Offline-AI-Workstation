@@ -21,25 +21,29 @@
 
 本仓库是一套专为 **消费级笔记本端侧离线小模型**（如 8B～35B MoE 量化模型）设计的 `STM32F103` 标准库（SPL）受控工程脚手架。它通过外部确定性工具链与分阶段上下文隔离，弥补端侧小模型在 **90 分钟全断网考场** 中容易出现的幻觉、长程遗忘与引脚撞车问题，让端侧小模型也能稳定交付 `0 Error / 0 Warning` 的可烧录综合程序。
 
-<table width="100%">
+<div align="center">
+
+<table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" valign="middle" width="260">
       <h3>🧠 端侧小模型友好</h3>
-      分阶段卡 · 新会话逐题隔离<br/>
-      大幅降低 8B～35B 模型幻觉
+      阶段卡分治 · 逐题隔离<br/>
+      显著降低 8B～35B 幻觉
     </td>
-    <td align="center" width="33%">
-      <h3>🛡️ 25 积木 + 7 道门禁</h3>
+    <td align="center" valign="middle" width="260">
+      <h3>🛡️ 25 积木 · 7 门禁</h3>
       纯标准库 SPL（非 HAL）<br/>
-      Keil 单次 0E0W 率 <b>81.9%</b>
+      Keil 0E0W 率 <b>81.9%</b>
     </td>
-    <td align="center" width="33%">
+    <td align="center" valign="middle" width="260">
       <h3>🏆 2027 实考验证</h3>
-      90 分钟全断网前三题满分<br/>
-      考后补齐 <code>WaveGen</code> 方案
+      90 分钟断网前三题满分<br/>
+      考后补齐 <code>WaveGen</code>
     </td>
   </tr>
 </table>
+
+</div>
 
 ### ❌ 端侧小模型 / 考场痛点 vs ✅ 本仓库如何根治
 
