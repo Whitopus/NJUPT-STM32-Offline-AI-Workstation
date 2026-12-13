@@ -11,7 +11,7 @@
 [![Tests](https://img.shields.io/badge/Host%20Tests-7%20Suites%20Passed-brightgreen.svg)](scripts/run_tests.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[核心功能与痛点](#-一核心功能性专为端侧离线本地部署小模型打造) · [本机与三模型实测](#-二作者本机实测环境与三模型真实对比) · [OLED 与多板型适配](#-三硬件形态适配与-096-白色-oled-硬性参数) · [闭环架构](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [真题汇编与防烧铁律](#-六核心积木库真题汇编与防烧铁律)
+[核心功能与痛点](#-一核心功能性专为端侧离线本地部署小模型打造) · [本机与三模型实测](#-二作者本机实测环境与三模型真实对比) · [OLED 与多板型适配](#-三硬件形态适配与-096-白色-oled-硬性参数) · [闭环架构](#-四系统架构与-90-分钟考场闭环) · [快速上手](#-五5-分钟快速上手) · [二次改造专栏](docs/CUSTOMIZE_WITH_YOUR_AI.md) · [真题汇编与防烧铁律](#-六核心积木库真题汇编与防烧铁律)
 
 </div>
 
@@ -103,6 +103,9 @@
 | **A. 最小系统板 + 面包板（直插 OLED）** | `njupt_breadboard_c8t6.json`（**默认**） | 零配置开用；自动保护被 OLED 遮挡的 `PB3～PB7` 与 `TIM4`，拦截 `C8` 缺失外设 |
 | **B. 一体化学习板 / 飞线 OLED 面包板** | `learning_board_c8t6.json` | 复制到根目录 `board_profile.json`：放开 `PB5～PB7` 与 `TIM4`，仍拦截 `SWD/JTAG/PB2` 与片内 DAC |
 | **C. 大容量开发板（`STM32F103RCT6/ZET6`）** | `stm32f103rc_hd.json` | 复制到根目录 `board_profile.json`：放开片内 `DAC` 与 `TIM6/TIM7`，Keil 同步切换 `HD` 启动文件 |
+
+> [!TIP]
+> **🛠️ 仓库二次改造、扩展与定制优化专栏**：想让你和你的 AI Agent 一起针对自己的开发板、屏幕、外设或端侧小模型痛点深度改造本仓？请直达 **[使用者 & AI Agent 协同二次改造专栏](docs/CUSTOMIZE_WITH_YOUR_AI.md)**（含 5 条改仓铁律与 6 大场景一键 Prompt）。
 
 <!-- 如需展示你自己的主板俯拍图，保存为 docs/assets/board_topview.jpg 并取消下行注释：
 ![主板与面包板俯拍图](docs/assets/board_topview.jpg)
@@ -227,7 +230,7 @@ NJUPT-STM32-Offline-AI-Workstation/
 ├── tools/                   # 开题、OLED预览、硬件审计、自动接线单、Keil编译工具
 ├── knowledge/               # 芯片约束、散件档案、实验室仪器、OLED布局规范
 ├── bionic/                  # 离线 AI 客户端配置与 Router Skill
-├── docs/                    # 2027 实战复盘、多板型适配、三模型基准、考纲与真题汇编
+├── docs/                    # 2027 复盘、多板型适配、二次改造专栏、三模型基准、考纲真题
 ├── tests/                   # 7 套宿主回归测试（含 MSVC C 积木行为测试）
 ├── scripts/run_tests.py     # 一键全量测试入口
 └── CONTEST_PLAYBOOK.md      # 90 分钟考场一页纸流程卡
