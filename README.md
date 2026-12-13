@@ -21,24 +21,36 @@
 
 本仓库是一套专为 **消费级笔记本端侧离线小模型**（如 8B～35B MoE 量化模型）设计的 `STM32F103` 标准库（SPL）受控工程脚手架。它通过外部确定性工具链与分阶段上下文隔离，弥补端侧小模型在 **90 分钟全断网考场** 中容易出现的幻觉、长程遗忘与引脚撞车问题，让端侧小模型也能稳定交付 `0 Error / 0 Warning` 的可烧录综合程序。
 
-<table align="center">
+<table width="100%">
   <tr>
-    <td align="center" width="33%"><b>🧠 端侧小模型友好</b><br/><sub>分阶段卡 + 新会话逐题隔离<br/>大幅降低 8B～35B 模型幻觉</sub></td>
-    <td align="center" width="33%"><b>🛡️ 25 个标准库积木 + 7 道门禁</b><br/><sub>纯 SPL（非 HAL）· 静态审计<br/>Keil 单次 0E0W 率达 81.9%</sub></td>
-    <td align="center" width="33%"><b>🏆 2027 实考验证</b><br/><sub>90 分钟全断网任务 1～3 满分<br/>考后已补齐 <code>WaveGen</code> 方案</sub></td>
+    <td align="center" width="33%">
+      <h3>🧠 端侧小模型友好</h3>
+      分阶段卡 · 新会话逐题隔离<br/>
+      大幅降低 8B～35B 模型幻觉
+    </td>
+    <td align="center" width="33%">
+      <h3>🛡️ 25 积木 + 7 道门禁</h3>
+      纯标准库 SPL（非 HAL）<br/>
+      Keil 单次 0E0W 率 <b>81.9%</b>
+    </td>
+    <td align="center" width="33%">
+      <h3>🏆 2027 实考验证</h3>
+      90 分钟全断网前三题满分<br/>
+      考后补齐 <code>WaveGen</code> 方案
+    </td>
   </tr>
 </table>
 
 ### ❌ 端侧小模型 / 考场痛点 vs ✅ 本仓库如何根治
 
-| 考场与端侧小模型痛点 | 本仓库核心功能 | 具体解决机制 |
+| ❌ 痛点 | ✅ 核心功能 | 🔧 解决机制 |
 |---|---|---|
-| **瞎编 API / 混用驱动** | 25 个防坑 SPL 积木 + `KIT_API.md` | 统一提供 `OledUi` / `SerialFmt` / `CmdParser` 等标准库积木，禁用 `OLED_ShowString` 混用与无中生有的 `Serial_Printf` |
-| **OLED 排版溢出重叠 / 中文乱码** | `oled_preview.py --strict` + 自动字模 | 编码前先做 1:1 像素级碰撞与越界预审，`gen_oled_font/icon.py` 自动生成 16×16 字模与矢量图标 |
-| **引脚撞车 / 漏初始化 / 幻觉外设** | `stm32_hw_audit.py` 静态硬门禁 | 自动拦截 `SWD/JTAG/PB2/PC14`、OLED 遮挡脚、漏 `Key_InitChannel`、DMA/TIM 冲突及 `C8` 不存在的片内 `DAC/TIM6` |
-| **90 分钟高压调试失控 / 脏缓存误导** | `verify_step.py` 隔离快照联编 | 隔离拷贝源码调 Keil ARMCC 5.06u7 编译，强制 `0 错 0 警 + 硬件审计 + 接线单` 三位一体门禁 |
-| **考场接线混乱 / 烧板风险** | `wiring_guide.py` + 实验室防烧档案 | 编译审计全绿后自动生成实物接线单 `WIRING.md`，内附 `DG1032Z` 切 `High-Z`、共阳 RGB 分阻等 8 条防烧红线 |
-| **盲选模型卡成 PPT / 无限思考超时** | 3,100+ 轮真机基准与调参指南 | 实测对比 `Qwen4` / `Qwen3.6` / `Qwen3.8`，给出 `reasoning.budgetTokens` 封顶与 6GB～24GB+ 显存分档配置 |
+| **API 瞎编混用** | 25 个防坑 SPL 积木 | 统一 `OledUi` / `SerialFmt` / `CmdParser`，禁混用 `OLED_ShowString` 与 `Serial_Printf` |
+| **OLED 越界乱码** | `oled_preview --strict` | 编码前 1:1 像素碰撞预审 + `gen_oled_font/icon.py` 自动导字模 |
+| **引脚与外设幻觉** | `stm32_hw_audit.py` 硬门禁 | 拦截 `SWD/JTAG/PB2/PC14`、OLED 遮挡脚、漏 Init 及 `C8` 无片内 `DAC/TIM6` |
+| **编译缓存失控** | `verify_step.py` 隔离联编 | 隔离快照调 ARMCC 5.06u7，强制 `0错0警 + 硬件审计 + 接线单` 三位一体 |
+| **考场接线烧板** | `wiring_guide.py` + 防烧档案 | 全绿自动出实物 `WIRING.md`，附 `DG1032Z` 切 `High-Z`、共阳 RGB 分阻红线 |
+| **模型卡顿超时** | 3,100+ 轮基准与调参指南 | 实测对比 `Qwen4` / `3.6` / `3.8`，给出 `budgetTokens` 封顶与 6GB～24GB+ 分档配置 |
 
 > [!IMPORTANT]
 > **2027 届南邮校初选实考战绩**：
@@ -55,7 +67,7 @@
 |---|---|---|
 | **硬件实物** | **`STM32F103C8T6` 蓝板 + 830 孔面包板 + 散件手动拼装** | **非固定成品学习板**；0.96" 4 针白色 OLED 直插 `PB8/PB9`（物理遮挡 `PB3～PB7`）；配 `ST-Link V2`、`CH340`、4 脚直插共阳 RGB、`HC-SR04`、`V225` DHT11、有源/无源蜂鸣器、`MH` 4×4 矩阵键盘等 |
 | **PC 算力平台** | `Intel Core Ultra 9 275HX` (24C24T) + **`32 GB DDR5-6400`** + **`RTX 5070 Ti Laptop (12 GB VRAM)`** + 1 TB NVMe SSD | Windows 11 + Keil MDK 5 (`ARMCC 5.06u7`) + Python 3.12 |
-| **端侧离线 AI** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | 实测参数：`ctx=65536`、`budgetTokens=4096`、`cpuExpertRatio=0.82`、KV `q8_0`、MTP `max=3`；亦兼容任意支持终端调用的 Agent |
+| **端侧离线 AI** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | **上下文 / 思考**：`ctx 65536` · `budget 4096`<br/>**卸载 / 加速**：`cpuExpert 0.82` · `KV q8_0` · `MTP 3`<br/>**通用性**：兼容任意支持终端调用的 Coding Agent |
 
 ### 本机 Bionic 三模型真实日志对比（3,100+ 轮实测，仅作参考）
 
@@ -119,7 +131,23 @@
 
 ## 🚀 五、5 分钟快速上手
 
-### Step 1：获取仓库
+### 🤖 方式 A：交给联网 AI Agent 一键完成全部安装与配置（推荐）
+
+如果你手头有**可联网且支持终端命令的 AI Agent**（如 Antigravity、Claude Code、Codex、Cursor、Windsurf 等），直接把下面这段指令发给它即可全自动完成克隆、依赖安装、硬件适配、Keil 探测、模型推荐与烟雾编译验收：
+
+```text
+请帮我部署并配置 GitHub 开源工作站：https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation
+依次完成以下步骤，每步给出实际运行结果：
+1. git clone 该仓库到合适目录，安装 requirements.txt，并运行 python -X utf8 scripts/run_tests.py 验证 7 套宿主回归全绿；
+2. 自动探测本机 Keil UV4.exe 路径（如不在默认路径请帮我配置或提示设置 KEIL_UV4）；
+3. 询问我的硬件形态（A. 面包板直插 PB8/PB9 OLED / B. 一体化学习板或飞线 OLED / C. 大容量 RCT6），帮我把对应 board_profiles/*.json 复制为根目录 board_profile.json；
+4. 检测本机 GPU 显存与系统内存，对照 docs/MODEL_BENCHMARK_AND_PC_GUIDE.md 给出最匹配的端侧离线模型量化与 Bionic 参数建议（若本机已装 Bionic，顺便运行 tools/check_bionic_ready.py 体检）；
+5. 运行 python -X utf8 tools/start_exam.py --name setup-smoke --extras all --no-clip 生成烟雾工程，进入 work/setup-smoke 运行 python -X utf8 verify_step.py 验通真实 Keil 编译（验完删除 work/setup-smoke 保持仓库干净），最后汇报“断网即战”状态。
+```
+
+### 🛠️ 方式 B：手动 5 分钟部署
+
+#### Step 1：获取仓库
 - **Git 用户**：
   ```bash
   git clone https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation.git
