@@ -209,7 +209,10 @@ NJUPT-STM32-Offline-AI-Workstation/
 
 ---
 
-## 📦 七、Releases 下载、许可与合规声明
+## 📦 七、Releases 下载、使用寄语与合规声明
+
+> [!TIP]
+> **写在最后（因人而异 · 酌情改造）**：每个人的主控板/散件拼装方式、电脑显存与端侧模型、以及日常调试习惯都不尽相同，本仓的具体参数并非唯一标准答案。不过这套**「阶段卡分治 + OLED 像素预审 + 硬件硬门禁 + 标准库积木」**的基础工程框架，确实能帮你避开绝大多数低级坑、少走大量弯路。建议你结合自身软硬件条件**酌情参考、修改并持续优化**，才能把它的威力发挥到最大——更快、更稳、更好地完成南邮电赛校初选（单片机方向）！
 
 - **Releases 资产**：[Releases 页面](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases) 提供完整源码包与轻量考前速查包 `NJUPT-STM32-Contest-CheatSheet-v1.1.0.zip`（含一页纸流程卡、硬件/仪器防烧档案、考纲真题汇编、三模型调参指南与多板型适配指南）。
 - **开源协议**：本项目自研工具、积木与文档采用 [MIT License](LICENSE)；第三方库（ST SPL / ARM CMSIS 等）归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
