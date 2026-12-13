@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "oled-layouts": {
+      "file": "oled-layouts.md",
+      "title": "OLED 128x64 页面规划与高分排版蓝图库"
+    }
+  },
+  "facts": [
+    [
+      "oled-font-widths",
+      "oled 列宽 字号 16列 21列 截断 像素带",
+      "128x64 OLED 列宽硬表：8x16(DrawRow)每行最多16字符(Y=r*16)，6x8(DrawSmallRow)每行最多21字符(Y=r*8)，16x32(DrawBigStr)每行最多8字符，16x16中文每行最多8字；反白条上画中文必须用 OledUi_DrawGlyphs16x16Ex(..., 1U)。",
+      ["oled-layouts", 5, "字号与列宽像素硬表"]
+    ],
+    [
+      "oled-scope-abbrev",
+      "oled 示波器排版 triangle square sine 缩写 splitrow",
+      "8x16 顶栏严禁超 16 字符：波形名统一用 SIN/SQR/TRI/WAIT，配合 OledUi_DrawSplitRow(0, 1, left, right) 左右贴边防吞 Hz 单位。",
+      ["oled-layouts", 15, "常用防截断缩写字典"]
+    ],
+    [
+      "oled-open-blueprints",
+      "oled 蓝图 开放题 仪表盘 双卡片 滚动菜单 滚动条 菜单 splitbar 反白顶栏 柱状图 vbar",
+      "开放题 8 套高分蓝图：L1_TITLE_MIX(反白顶栏先DrawRect铺白底+Ex汉字)、L2_DASH_BIG(16x32大字仪表盘)、L3_DUAL_CARD(温湿度圆角双卡)、L4_QUAD_GRID(2x2四宫格)、L5_SCROLL_MENU(DrawSplitBar(0,8+i*16,123)+DrawScrollBar(125,8,48))、L6_SCOPE_COMPACT(紧凑示波器)、L7_VBAR_CHART(竖向柱状图)、L8_ALARM_STATUS(阈值报警)。",
+      ["oled-layouts", 30, "八套 128x64 高分蓝图"]
+    ]
+  ]
+}

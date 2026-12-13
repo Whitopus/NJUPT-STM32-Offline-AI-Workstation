@@ -1,0 +1,270 @@
+{
+  "part": "STM32F103C8T6",
+  "package": "LQFP48",
+  "memory_bytes": {
+    "flash": 65536,
+    "sram": 20480
+  },
+  "sources": {
+    "DS5319": {
+      "file": "official/DS5319.pdf",
+      "revision": "20",
+      "source": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+      "origin": "ST 下载"
+    },
+    "RM0008": {
+      "file": "official/RM0008.pdf",
+      "revision": "17",
+      "source": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+      "origin": "江科大本地英文版，页码对应此版本"
+    },
+    "ES096": {
+      "file": "official/ES096.pdf",
+      "revision": "15",
+      "source": "https://www.st.com/resource/en/errata_sheet/es096-stm32f101x8b-stm32f102x8b-and-stm32f103x8b-mediumdensity-device-limitations-stmicroelectronics.pdf",
+      "origin": "ST 下载"
+    },
+    "PM0056": {
+      "file": "official/PM0056.pdf",
+      "revision": "6",
+      "source": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+      "origin": "江科大本地英文版"
+    },
+    "PM0075": {
+      "file": "official/PM0075.pdf",
+      "revision": "2",
+      "source": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+      "origin": "江科大本地英文版"
+    }
+  },
+  "facts": [
+    [
+      "chip",
+      "芯片 Flash RAM TIM2 TIM6 ADC2 ADC3",
+      "C8 的 Flash 64 KiB、SRAM 20 KiB。TIM1/2/3/4 存在，计数器为 16 位；TIM5/6/7/8 不在此型号。两个 12 位 ADC，ADC3 不在此型号。",
+      [
+        "DS5319",
+        17,
+        "§2.3.16、表4；另见 p.1 及订货信息"
+      ]
+    ],
+    [
+      "adc-trigger",
+      "ADC1 ADC2 规则组 注入组 触发 TIM2_TRGO TIM3_TRGO",
+      "规则组可选 TIM1_CC1/2/3、TIM2_CC2、TIM3_TRGO、TIM4_CC4、EXTI11、SWSTART。注入组可选 TIM1_TRGO、TIM1_CC4、TIM2_TRGO、TIM2_CC1、TIM3_CC4、TIM4_TRGO、EXTI15、JSWSTART。",
+      [
+        "RM0008",
+        224,
+        "表67，p.225 表68；本型号无 TIM8"
+      ]
+    ],
+    [
+      "adc-pin",
+      "ADC ADC1 ADC2 PA0 PA1 PB0 PB1 模拟输入 电气",
+      "LQFP48 外部 ADC 通道 IN0～7 对应 PA0～PA7，IN8/9 对应 PB0/PB1。模拟输入按 VSSA 到 VREF+ 的转换范围核查，另查输入阻抗、采样时间、供电和绝对额定。",
+      [
+        "DS5319",
+        28,
+        "表5 引脚定义，pp.29–33；pp.74–76 ADC 电气特性"
+      ]
+    ],
+    [
+      "adc-time",
+      "ADC 采样频率 12位 Cycles 14MHz 采样时间 RC",
+      "单通道转换共采样周期数 + 12.5 个 ADC 时钟周期；模型上限还需与 ADC 触发间隔、信号源阻抗、DMA 刷新和勘误核对。",
+      [
+        "RM0008",
+        224,
+        "§11.6；DS5319 p.74"
+      ]
+    ],
+    [
+      "dma",
+      "DMA ADC1 ADC2 USART 固定映射 channel DMA1 TIM4_CH1 TIM4_UP DMA1_CH1 DMA1_CH7",
+      "ADC1 的规则转换 DMA 请求使用 DMA1_CH1。USART1 TX/RX 分别用 CH4/CH5，USART2 TX/RX 分别用 CH7/CH6。同一路多个映射请求不能同时启用。 TIM4_CH1 的 DMA 请求映射到 DMA1_CH1，与 ADC1 冲突；TIM4_UP 映射到 DMA1_CH7。",
+      [
+        "RM0008",
+        280,
+        "图50 DMA1；ADC2 单独转换无独立 DMA 请求"
+      ]
+    ],
+    [
+      "pwm",
+      "PWM TIM2 TIM3 TIM4 PSC ARR CCR 16 bit 输出 比较",
+      "向上计数、边沿对齐 PWM Mode 1，高有效时 CNT < CCR 为高。f=TIMCLK/((PSC+1)(ARR+1))，占空比 CCR/(ARR+1)。本型号 TIM1/2/3/4 均 16 位，TIM1 输出还需检查 MOE。",
+      [
+        "RM0008",
+        387,
+        "§15.3.9；TIM1 见第14章"
+      ]
+    ],
+    [
+      "clock",
+      "RCC APB1 APB2 AHB 时钟 TIMCLK ADC DMA GPIO USART",
+      "ADC1/2、AFIO、GPIO、TIM1、USART1 在 APB2。TIM2/3/4、USART2/3、I2C1/2 在 APB1。DMA1 在 AHB。定时器总线预分频为 1 时用 PCLK，否则用 2×PCLK。",
+      [
+        "RM0008",
+        92,
+        "图8；RCC_AHBENR、APB2ENR、APB1ENR 寄存器查第7章"
+      ]
+    ],
+    [
+      "timer-pin",
+      "TIM1 TIM2 TIM3 TIM4 TIM1_CH1 TIM1_CH4 PA8 PA11 PWM 输入捕获 引脚 AFIO remap",
+      "无重映射时，TIM1_CH1–4 为 PA8–PA11，TIM2_CH1–4 为 PA0–PA3，TIM3_CH1–4 为 PA6/PA7/PB0/PB1，TIM4_CH1–4 为 PB6–PB9。重映射通过 AFIO_MAPR。",
+      [
+        "RM0008",
+        177,
+        "表43–46，pp.177–178"
+      ]
+    ],
+    [
+      "uart",
+      "UART USART1 USART2 USART3 PA9 PA10 PA2 PA3 PB10 PB11 TX RX",
+      "默认 USART1 TX/RX=PA9/PA10，USART2=PA2/PA3，USART3=PB10/PB11。USART1 可通过 AFIO 重映射到 PB6/PB7。",
+      [
+        "DS5319",
+        29,
+        "表5 复用功能；RM0008 p.176 重映射"
+      ]
+    ],
+    [
+      "swd",
+      "SWD ST-Link PA13 PA14 保留 调试 引脚",
+      "PA13/SWDIO、PA14/SWCLK。保留 SWD，要使用 PA15/PB3/PB4 时另查 JTAG/SWJ_CFG。PC14/PC15 与 LSE 共用。",
+      [
+        "RM0008",
+        175,
+        "表36；引脚电气限制见 DS5319"
+      ]
+    ],
+    [
+      "errata",
+      "勘误 errata ADC 定时器 SPI USART",
+      "按实板器件和 REV_ID 对照适用勘误；本条仅定位原文。",
+      [
+        "ES096",
+        1,
+        "适用范围及后续各外设章节"
+      ]
+    ],
+    [
+      "adc-register",
+      "ADC_CR2 ADC_SQR1 EXTSEL JEXTSEL 规则组 注入组 寄存器",
+      "ADC1/ADC2 的规则组 EXTSEL 与注入组 JEXTSEL 位于 ADC_CR2；ADC_SQR1 的 L 字段设置规则序列长度。外部触发应核对 EXTTRIG/JEXTTRIG。",
+      [
+        "RM0008",
+        239,
+        "§11.12.3；p.246 §11.12.9"
+      ]
+    ],
+    [
+      "timing-dma",
+      "ADC DMA trigger 定时 触发 采样 时序 计数频率 PWM",
+      "DMA 负责搬运转换结果，触发源和 ADC 模式决定启动转换的时机。连续转换模式会在完成转换后自动启动后续转换，外部触发一次不等于每次转换都由定时器触发。定时器计数频率为 TIMCLK/(PSC+1)，向上计数边沿对齐 PWM 频率还需除以 ARR+1。",
+      [
+        "RM0008",
+        216,
+        "ADC 模式及触发 §11.4–11.7；p.387 PWM"
+      ]
+    ]
+  ],
+  "defaults": {
+    "TIM1_CH1": "PA8",
+    "TIM1_CH2": "PA9",
+    "TIM1_CH3": "PA10",
+    "TIM1_CH4": "PA11",
+    "TIM2_CH1": "PA0",
+    "TIM2_CH2": "PA1",
+    "TIM2_CH3": "PA2",
+    "TIM2_CH4": "PA3",
+    "TIM3_CH1": "PA6",
+    "TIM3_CH2": "PA7",
+    "TIM3_CH3": "PB0",
+    "TIM3_CH4": "PB1",
+    "TIM4_CH1": "PB6",
+    "TIM4_CH2": "PB7",
+    "TIM4_CH3": "PB8",
+    "TIM4_CH4": "PB9",
+    "USART1_TX": "PA9",
+    "USART1_RX": "PA10",
+    "USART2_TX": "PA2",
+    "USART2_RX": "PA3",
+    "USART3_TX": "PB10",
+    "USART3_RX": "PB11",
+    "I2C1_SCL": "PB6",
+    "I2C1_SDA": "PB7",
+    "I2C2_SCL": "PB10",
+    "I2C2_SDA": "PB11",
+    "ADC_IN0": "PA0",
+    "ADC_IN1": "PA1",
+    "ADC_IN2": "PA2",
+    "ADC_IN3": "PA3",
+    "ADC_IN4": "PA4",
+    "ADC_IN5": "PA5",
+    "ADC_IN6": "PA6",
+    "ADC_IN7": "PA7",
+    "ADC_IN8": "PB0",
+    "ADC_IN9": "PB1"
+  },
+  "adc_triggers": {
+    "regular": [
+      "TIM1_CC1",
+      "TIM1_CC2",
+      "TIM1_CC3",
+      "TIM2_CC2",
+      "TIM3_TRGO",
+      "TIM4_CC4",
+      "EXTI11",
+      "SWSTART"
+    ],
+    "injected": [
+      "TIM1_TRGO",
+      "TIM1_CC4",
+      "TIM2_TRGO",
+      "TIM2_CC1",
+      "TIM3_CC4",
+      "TIM4_TRGO",
+      "EXTI15",
+      "JSWSTART"
+    ]
+  },
+  "dma": {
+    "ADC1": "DMA1_CH1",
+    "TIM2_CH3": "DMA1_CH1",
+    "TIM4_CH1": "DMA1_CH1",
+    "USART3_TX": "DMA1_CH2",
+    "TIM1_CH1": "DMA1_CH2",
+    "TIM2_UP": "DMA1_CH2",
+    "TIM3_CH3": "DMA1_CH2",
+    "SPI1_RX": "DMA1_CH2",
+    "USART3_RX": "DMA1_CH3",
+    "TIM1_CH2": "DMA1_CH3",
+    "TIM3_CH4": "DMA1_CH3",
+    "TIM3_UP": "DMA1_CH3",
+    "SPI1_TX": "DMA1_CH3",
+    "USART1_TX": "DMA1_CH4",
+    "TIM1_CH4": "DMA1_CH4",
+    "TIM1_TRIG": "DMA1_CH4",
+    "TIM1_COM": "DMA1_CH4",
+    "TIM4_CH2": "DMA1_CH4",
+    "SPI2_RX": "DMA1_CH4",
+    "I2C2_TX": "DMA1_CH4",
+    "USART1_RX": "DMA1_CH5",
+    "TIM1_UP": "DMA1_CH5",
+    "SPI2_TX": "DMA1_CH5",
+    "TIM2_CH1": "DMA1_CH5",
+    "TIM4_CH3": "DMA1_CH5",
+    "I2C2_RX": "DMA1_CH5",
+    "USART2_RX": "DMA1_CH6",
+    "TIM1_CH3": "DMA1_CH6",
+    "TIM3_CH1": "DMA1_CH6",
+    "TIM3_TRIG": "DMA1_CH6",
+    "I2C1_TX": "DMA1_CH6",
+    "USART2_TX": "DMA1_CH7",
+    "TIM2_CH2": "DMA1_CH7",
+    "TIM2_CH4": "DMA1_CH7",
+    "TIM4_UP": "DMA1_CH7",
+    "I2C1_RX": "DMA1_CH7"
+  }
+}

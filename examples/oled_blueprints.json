@@ -1,0 +1,117 @@
+{
+  "pages": [
+    {
+      "name": "L1_TITLE_MIX",
+      "items": [
+        {"type": "split_row", "row": 0, "invert": 1, "left": "-70-", "right": "RUN"},
+        {"type": "str", "x": 12, "y": 18, "text": "2026NJUPT", "invert": 0},
+        {"type": "zh16", "x": 84, "y": 18, "text": "电赛", "invert": 0},
+        {"type": "hline", "x": 4, "y": 38, "len": 120, "dotted": 0},
+        {"type": "split_row", "row": 3, "invert": 0, "left": "HB:1.0s", "right": "KEY:PA7"}
+      ]
+    },
+    {
+      "name": "L2_DASH_BIG",
+      "items": [
+        {"type": "split_small_row", "row": 0, "invert": 1, "left": "VOLTMETER", "right": "PA4"},
+        {"type": "big_str_align", "y": 12, "align": "center", "text": "3.28V", "invert": 0},
+        {"type": "progress", "x": 8, "y": 47, "w": 112, "h": 7, "pct": 78},
+        {"type": "split_small_row", "row": 7, "invert": 0, "left": "MIN:0.00V", "right": "MAX:3.30V"}
+      ]
+    },
+    {
+      "name": "L3_DUAL_CARD",
+      "items": [
+        {"type": "split_small_row", "row": 0, "invert": 1, "left": "DHT11 MONITOR", "right": "OK"},
+        {"type": "round_rect", "x": 2, "y": 11, "w": 60, "h": 42},
+        {"type": "small_str", "x": 8, "y": 15, "text": "TEMP", "invert": 0},
+        {"type": "str", "x": 8, "y": 28, "text": "25.6C", "invert": 0},
+        {"type": "round_rect", "x": 66, "y": 11, "w": 60, "h": 42},
+        {"type": "small_str", "x": 72, "y": 15, "text": "HUMI", "invert": 0},
+        {"type": "str", "x": 72, "y": 28, "text": "58.0%", "invert": 0},
+        {"type": "split_small_row", "row": 7, "invert": 0, "left": "TH:30.0C", "right": "PB15"}
+      ]
+    },
+    {
+      "name": "L4_QUAD_GRID",
+      "items": [
+        {"type": "small_row_invert", "row": 0, "text": "SYSTEM MONITOR"},
+        {"type": "grid", "x": 2, "y": 10, "w": 124, "h": 44, "cols": 2, "rows": 2},
+        {"type": "small_str", "x": 6, "y": 13, "text": "FREQ:1.5k", "invert": 0},
+        {"type": "small_str", "x": 6, "y": 22, "text": "DUTY:50%", "invert": 0},
+        {"type": "small_str", "x": 68, "y": 13, "text": "VPP:2.98V", "invert": 0},
+        {"type": "small_str", "x": 68, "y": 22, "text": "AVG:1.50V", "invert": 0},
+        {"type": "small_str", "x": 6, "y": 35, "text": "TEMP:25C", "invert": 0},
+        {"type": "small_str", "x": 68, "y": 35, "text": "VDDA:3.3V", "invert": 0},
+        {"type": "split_small_row", "row": 7, "invert": 0, "left": "MODE:AUTO", "right": "T1"}
+      ]
+    },
+    {
+      "name": "L5_SCROLL_MENU",
+      "items": [
+        {"type": "split_small_row", "row": 0, "invert": 1, "left": "SETTINGS", "right": "2/5"},
+        {"type": "split_bar", "x": 0, "y": 8, "w": 123, "invert": 0, "left": "BRIGHT", "right": "80%"},
+        {"type": "split_bar", "x": 0, "y": 24, "w": 123, "invert": 1, "left": ">INVERT", "right": "1"},
+        {"type": "split_bar", "x": 0, "y": 40, "w": 123, "invert": 0, "left": "PWM_HZ", "right": "1500Hz"},
+        {"type": "scroll_bar", "x": 125, "y": 8, "h": 48, "top": 1, "visible": 3, "total": 5},
+        {"type": "split_small_row", "row": 7, "invert": 0, "left": "PA7:EDIT", "right": "ENC:MOVE"}
+      ]
+    },
+    {
+      "name": "L6_SCOPE_COMPACT",
+      "items": [
+        {"type": "split_row", "row": 0, "invert": 1, "left": "-70-", "right": "TRI 200Hz"},
+        {"type": "small_row", "row": 2, "text": "VPP:2.98V M:1.50V"},
+        {"type": "grid", "x": 4, "y": 26, "w": 124, "h": 38, "cols": 4, "rows": 2},
+        {"type": "wave", "x": 4, "y": 26, "w": 124, "h": 38, "wave_kind": "triangle", "y_max": 4095, "ref_val": 2048}
+      ]
+    },
+    {
+      "name": "L7_VBAR_CHART",
+      "items": [
+        {"type": "split_small_row", "row": 0, "invert": 1, "left": "NOTE BARS", "right": "STEP:3"},
+        {"type": "vbar", "x": 6, "y": 12, "w": 12, "h": 40, "pct": 25},
+        {"type": "vbar", "x": 23, "y": 12, "w": 12, "h": 40, "pct": 45},
+        {"type": "vbar", "x": 40, "y": 12, "w": 12, "h": 40, "pct": 75},
+        {"type": "vbar", "x": 57, "y": 12, "w": 12, "h": 40, "pct": 60},
+        {"type": "vbar", "x": 74, "y": 12, "w": 12, "h": 40, "pct": 90},
+        {"type": "vbar", "x": 91, "y": 12, "w": 12, "h": 40, "pct": 50},
+        {"type": "vbar", "x": 108, "y": 12, "w": 12, "h": 40, "pct": 35},
+        {"type": "small_str", "x": 9, "y": 55, "text": "1  2  3  4  5  6  7", "invert": 0}
+      ]
+    },
+    {
+      "name": "L8_ALARM_STATUS",
+      "items": [
+        {"type": "split_row", "row": 0, "invert": 1, "left": "DIST ALARM", "right": "RUN"},
+        {"type": "circle", "cx": 12, "cy": 26, "r": 5, "filled": 1},
+        {"type": "str", "x": 24, "y": 18, "text": "D: 14.2cm", "invert": 0},
+        {"type": "progress", "x": 4, "y": 38, "w": 120, "h": 8, "pct": 28},
+        {"type": "split_small_row", "row": 7, "invert": 0, "left": "TH:20.0cm", "right": "ALM:BUZZ"}
+      ]
+    },
+    {
+      "name": "L9_SCOPE_ZH_PERSIST",
+      "items": [
+        {"type": "zh16", "x": 0, "y": 0, "text": "波形：方波", "invert": 0},
+        {"type": "small_str", "x": 98, "y": 0, "text": "-70-", "invert": 1},
+        {"type": "small_str", "x": 98, "y": 8, "text": "1.0s", "invert": 0},
+        {"type": "small_str", "x": 0, "y": 16, "text": "3V", "invert": 0},
+        {"type": "small_str", "x": 0, "y": 40, "text": "0V", "invert": 0},
+        {"type": "wave", "x": 14, "y": 16, "w": 114, "h": 32, "wave_kind": "square", "y_max": 4095, "ref_val": 2048},
+        {"type": "small_row", "row": 6, "text": "F:200.0Hz Vpp:2.10V"},
+        {"type": "small_row", "row": 7, "text": "Avg:1.50V YP:1-2-3-4"}
+      ]
+    },
+    {
+      "name": "L10_CONTEST_HOME",
+      "items": [
+        {"type": "zh16", "x": 16, "y": 0, "text": "无创新不南邮", "invert": 0},
+        {"type": "row_invert", "row": 1, "text": "      -70-"},
+        {"type": "small_row", "row": 4, "text": "YP=1-2-3-4-5-6-7"},
+        {"type": "hline", "x": 0, "y": 44, "len": 128, "dotted": 1},
+        {"type": "split_row", "row": 3, "invert": 0, "left": "T:1.0s", "right": "KEY:PA7"}
+      ]
+    }
+  ]
+}

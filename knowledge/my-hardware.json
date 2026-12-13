@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "my-hardware": {
+      "file": "my-hardware.md",
+      "title": "本机已确认实物硬件与认脚防呆档案"
+    }
+  },
+  "facts": [
+    [
+      "hw-rgb-pinout",
+      "rgb led 共阳 共阴 认脚 引脚 接线 电阻 限流电阻 白灯变红 pb0 pb1 pb10",
+      "正赛固定 4脚直插 5mm 共阳裸灯珠：R=PB0,G=PB1,B=PB10，最长脚COM接3.3V，低电平亮，RgbLed_Init 最后一参 1U。R/G/B 必须各自独立串限流电阻(220Ω~1kΩ)，严禁不串电阻直连GPIO或只在COM串1颗。",
+      ["my-hardware", 27, "4脚共阳RGB认脚与独立电阻"]
+    ],
+    [
+      "hw-dht11-pinout",
+      "dht11 温湿度 认脚 引脚 接线 丝印 gndv v225 上拉 pb15 首帧",
+      "黑色PCB(V225)3脚DHT11背面印G N D V不是GND+V，而是4个单字母：G=GND、N=NC(空脚)、D=DATA(无键盘默认PB15，有4x4键盘时让位PB11)、V=VCC(3.3V，板载R1上拉)。上电首帧需~1s稳压，首次Dht11_Poll返回0属正常(显示WAIT)。",
+      ["my-hardware", 32, "DHT11丝印陷阱与首帧稳压"]
+    ],
+    [
+      "hw-buzzer-pinout",
+      "buzzer 蜂鸣器 无源 有源 音阶 认脚 引脚 接线 pa6 pa1 pb12",
+      "无源蜂鸣器接PA6(TIM3_CH1, Buzzer_Init(72M))，禁PB6；若含示波器Capture或Motor则改PA1(TIM2_CH2, Buzzer_InitPin(GPIOA, GPIO_Pin_1, 72M))。有源蜂鸣器接PB12低电平触发。",
+      ["my-hardware", 36, "无源/有源蜂鸣器引脚"]
+    ],
+    [
+      "hw-keymatrix-pinout",
+      "keymatrix 矩阵键盘 4x4 mh qyf 排针 丝印 认脚 引脚 接线 r1 c1 s1",
+      "蓝色PCB MH牌4x4矩阵键盘(已实机通过)：无源开关不接VCC/GND。正放(黄排针朝上)从左到右 R1..R4 C1..C4（倒拿反序）。永远优先4+4连排整插 R1..R4=PB12..PB15、C1..C4=PA0..PA3（同题有DHT11时DHT11让位PB11）。行R1=123A、R2=456B、R3=789C、R4=*0#D。",
+      ["my-hardware", 39, "MH 4x4矩阵键盘排针与键位"]
+    ],
+    [
+      "hw-core-block-pins",
+      "oled 遮挡 禁区 引脚 ch340 串口 电源 共地 pb3 pb5 pb6 pb7 pb8 pb9 tim4",
+      "禁用PA13/14(SWD)、PA15/PB3/PB4(JTAG)；OLED(PB8/PB9)物理遮挡PB3~PB7且停用TIM4；CH340接PA9(TX)->RX、PA10(RX)<-TX、GND共地(VCC悬空)；5V与3.3V正极绝不相连。",
+      ["my-hardware", 9, "核心引脚禁区与供电"]
+    ],
+    [
+      "hw-pot-enc-us-pinout",
+      "电位器 3362p adc 编码器 ec11 超声波 hcsr04 舵机 sg90 机械按键 按键 多按键 轻触开关 接线 pa4 pa1 pb11 pb13 pb14 pa0 pa5 pa7",
+      "3362P电位器压实(3.3V/GND/PA4)；EC11编码器A=PA1、B=PB11、COM=GND；HC-SR04(库存2块，正视排针朝下左→右 Vcc-Trig(Rx/SCL)-Echo(Tx/SDA)-Gnd，勿误当串口/I2C)单路默认PB13/PB14，遇4x4键盘改PA5/PB11，双探头推荐CH0=PB13/PB14、CH1=PB12/PB11(Echo须5V容忍FT脚且禁同号EXTI)；机械按键顺位K1=PA7,K2=PB11,K3=PB10,K4=PA5，4脚轻触开关只接对角两脚，禁PC14/15/PC13；SG90舵机PA0独立5V共地。",
+      ["my-hardware", 13, "常用传感器按键与执行器接线"]
+    ]
+  ]
+}

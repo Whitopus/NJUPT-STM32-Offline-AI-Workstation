@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-30T11:50:00+00:00",
+  "claims": [
+    {
+      "call_id": "000000000000",
+      "expected_args": ["lookup", "USART1_TX TIM1_CH4 DMA"],
+      "result_path": ["dma_request_mappings", 0, "channel"],
+      "answer_value": "DMA1_CH4"
+    }
+  ]
+}

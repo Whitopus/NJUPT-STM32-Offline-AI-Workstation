@@ -1,0 +1,41 @@
+# 本地生成工程与构建日志
+work/
+runs/
+backup/
+scratchpad/
+validation/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Keil MDK 编译产物与用户临时文件
+Objects/
+Listings/
+DebugConfig/
+RTE/
+*.axf
+*.hex
+*.bin
+*.build_log.htm
+*.uvoptx
+*.uvguix.*
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.map
+*.sct
+*.htm
+
+# 编译临时产物与系统垃圾
+*.obj
+*.exe
+nul
+
+# 需用户自行下载的版权资料与校徽
+knowledge/official/*.pdf
+knowledge/official/.pdf_fts_index.sqlite
+knowledge/assets/njupt_logo.png

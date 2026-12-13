@@ -1,0 +1,38 @@
+{
+  "netlist": {
+    "source_node": "VIN",
+    "output_node": "PA4",
+    "reference_node": "GND",
+    "vin_min_v": 0,
+    "vin_max_v": 5,
+    "adc_vref_v": 3.3,
+    "resistor_tolerance_percent": 1,
+    "components": [
+      {
+        "kind": "R",
+        "nodes": [
+          "VIN",
+          "PA4"
+        ],
+        "value_si": 12000
+      },
+      {
+        "kind": "R",
+        "nodes": [
+          "PA4",
+          "GND"
+        ],
+        "value_si": 18000
+      },
+      {
+        "kind": "C",
+        "nodes": [
+          "PA4",
+          "GND"
+        ],
+        "value_si": 1e-09
+      }
+    ],
+    "source_resistance_ohm": 0
+  }
+}

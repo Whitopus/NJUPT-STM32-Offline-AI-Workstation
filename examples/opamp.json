@@ -1,0 +1,40 @@
+{
+  "netlist": {
+    "source_node": "IN",
+    "output_node": "OUT",
+    "reference_node": "GND",
+    "vin_min_v": 0.4,
+    "vin_max_v": 1,
+    "reference_v": 0,
+    "components": [
+      {
+        "kind": "R",
+        "nodes": [
+          "OUT",
+          "FB"
+        ],
+        "value_si": 20000
+      },
+      {
+        "kind": "R",
+        "nodes": [
+          "FB",
+          "GND"
+        ],
+        "value_si": 10000
+      },
+      {
+        "kind": "OPAMP",
+        "positive": "IN",
+        "negative": "FB",
+        "output": "OUT",
+        "limits": {
+          "input_cm_min_v": 0.1,
+          "input_cm_max_v": 2.7,
+          "output_linear_min_v": 0.15,
+          "output_linear_max_v": 3.1
+        }
+      }
+    ]
+  }
+}

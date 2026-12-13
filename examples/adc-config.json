@@ -1,0 +1,11 @@
+{
+  "part": "STM32F103C8T6",
+  "instance": "ADC1",
+  "group": "regular",
+  "trigger": "TIM3_TRGO",
+  "trigger_register": "ADC_CR2",
+  "ext_enabled": true,
+  "continuous": false,
+  "dma_enabled": true,
+  "claimed_extsel": 4
+}

@@ -1,0 +1,6 @@
+{
+  "claims": [
+    {"kind": "dma", "request": "TIM2_CH1", "channel": "DMA1_CH5"},
+    {"kind": "timer-mms", "timer": "TIM4", "mode": "enable", "bits": "001"}
+  ]
+}

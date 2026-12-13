@@ -1,0 +1,6 @@
+#ifndef DEMO_CONFIG_H
+#define DEMO_CONFIG_H
+#define SERIAL_BAUD_RATE 115200
+#define OLED_IO_DELAY_US 2
+#define OLED_GFX_DELAY_US 2
+#endif

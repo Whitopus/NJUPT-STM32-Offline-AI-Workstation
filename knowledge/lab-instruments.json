@@ -1,0 +1,61 @@
+{
+  "sources": {
+    "DG1032Z_UG": {
+      "file": "knowledge/lab-instruments.md",
+      "revision": "1",
+      "origin": "RIGOL DG1000Z User's Guide"
+    },
+    "MSO5104_UG": {
+      "file": "knowledge/lab-instruments.md",
+      "revision": "1",
+      "origin": "RIGOL MSO5000 User's Guide"
+    },
+    "DM3058E_UG": {
+      "file": "knowledge/lab-instruments.md",
+      "revision": "1",
+      "origin": "RIGOL DM3058/DM3058E User's Guide"
+    },
+    "SPD3303XE_UG": {
+      "file": "knowledge/lab-instruments.md",
+      "revision": "1",
+      "origin": "SIGLENT SPD3303X-E User Manual"
+    },
+    "DH1718E4_UG": {
+      "file": "knowledge/lab-instruments.md",
+      "revision": "1",
+      "origin": "北京大华 DH1718E-4 技术规格"
+    }
+  },
+  "facts": [
+    [
+      "dg1032z-highz",
+      "DG1032Z DG1032 信号发生器 HighZ 高阻 50欧姆 Utility ChannelSet OutputSet Imped",
+      "DG1032Z 切 High-Z 路径：Utility -> ChannelSet -> OutputSet -> Imped -> High Z；默认 50Ω 直连高阻 PA4 会使实际电压翻倍烧引脚。防负压设法：连按 Ampl/HiLevel 设 HiLevel=3.0V，连按 Offset/LoLev 设 LoLev=0.0V，按 Output1 开启输出（PA4 入口串 1kΩ 保护）。",
+      ["DG1032Z_UG", 1, "§Output Impedance & High/Low Level"]
+    ],
+    [
+      "mso5104-probe-phase",
+      "MSO5104 示波器 探头 衰减比 Attenuation DC 耦合 Coupling 相位 Phase Delay 触发 Trigger",
+      "MSO5104：按通道键 1 -> Attenuation 匹配探头 1X/10X；Coupling 必须选 DC（AC 会滤去偏置造成负压假象）；测相位差/延迟按 Measure -> Add -> Delay/Phase 设 Source A/B；触发区按 Menu 设 Edge 触发。",
+      ["MSO5104_UG", 1, "§Vertical, Measure & Trigger"]
+    ],
+    [
+      "dm3058e-terminals",
+      "DM3058E 万用表 表笔 HI LO I 电压 电流 通断",
+      "DM3058E：测电压/电阻/通断红表笔插 HI、黑表笔插 LO（上限 1000VDC/750VAC）；测电流红表笔换插 I（上限 10A），测完必须立刻拔回 HI 孔，严禁插 I 孔测电压。",
+      ["DM3058E_UG", 1, "§Front Panel Terminals"]
+    ],
+    [
+      "spd3303xe-power",
+      "SPD3303X-E 鼎阳 电源 CH3 3.3V 5V Independent Series 串联 限流",
+      "SPD3303X-E：CH1/CH2 为 0~32V/3.2A，CH3 为独立隔离固定档 2.5V/3.3V/5.0V (3.2A)。务必确认在 Independent 独立模式，严禁误按 Series 串联模式（0~64V 瞬间烧板）；空载调好电压和限流后再按输出键。",
+      ["SPD3303XE_UG", 1, "§Channel 3 & Output Modes"]
+    ],
+    [
+      "dh1718e4-power",
+      "DH1718E-4 大华 电源 双路 35V 3A 串联跟踪 限流",
+      "大华 DH1718E-4：双路独立线性电源 0~35V/0~3A (210W)，纹波<=1mVrms。确认独立模式（勿误开主从串联跟踪），空载调准电压和限流后再接被测电路。",
+      ["DH1718E4_UG", 1, "§Specifications & Tracking"]
+    ]
+  ]
+}

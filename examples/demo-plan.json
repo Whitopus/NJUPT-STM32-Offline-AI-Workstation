@@ -1,0 +1,145 @@
+{
+  "part": "STM32F103C8T6",
+  "project": "demo/Project.uvprojx",
+  "target": "Target_1",
+  "requirements": [
+    {
+      "id": "GPIO",
+      "expect": "OLED 初始显示 70。PA7 短按从 70 倒计时。PB0/PB1/PB5 循环红绿蓝白。",
+      "test": "先连接 OLED 和按键，确认 3.3V 供电。随后接 RGB 并观察直到一次回绕。",
+      "state": "board_pending"
+    },
+    {
+      "id": "SERIAL",
+      "expect": "串口乐谱 `YP=<01 02 03 04 05 06 07>` 返回 OK，倒计时运行时按谱播放。",
+      "test": "用 115200 8N1，行尾 CR 或 LF。换序并发送非法音符。观察回显、扬声模块和 PWM 输出。",
+      "state": "board_pending"
+    },
+    {
+      "id": "PWM",
+      "expect": "PA0 默认目标 1500 Hz、50% 高电平占空比。",
+      "test": "示波器同时读取频率与占空比；发送 F+/D+/F-/D-，核对数值及端点。",
+      "state": "board_pending"
+    },
+    {
+      "id": "ADC",
+      "expect": "SBQ 切换 ADC 页并显示频率、类型、峰峰值、平均值及波形。",
+      "test": "先确认发生器小信号偏置和示波器测量值，再测试 50/200 Hz，以及换波形、无信号。",
+      "state": "board_pending"
+    }
+  ],
+  "source_queries": [
+    "TIM3_TRGO",
+    "DMA1",
+    "PWM",
+    "ADC1 PA4",
+    "USART1"
+  ],
+  "calculations": {
+    "pwm": {
+      "clock_hz": 72000000,
+      "target_hz": 1500,
+      "duty_percent": 50
+    },
+    "adc-plan": {
+      "pclk2_hz": 72000000,
+      "adc_divisor": 6,
+      "sample_cycles": 55.5,
+      "sample_hz": 20000,
+      "min_signal_hz": 50,
+      "periods": 5,
+      "buffer_budget_bytes": 4096
+    },
+    "resources": {
+      "part": "STM32F103C8T6",
+      "pins": [
+        {
+          "pin": "PA0",
+          "function": "TIM2_CH1",
+          "owner": "scope-pwm"
+        },
+        {
+          "pin": "PB6",
+          "function": "TIM4_CH1",
+          "owner": "tone"
+        },
+        {
+          "pin": "PA4",
+          "function": "ADC_IN4",
+          "owner": "capture"
+        },
+        {
+          "pin": "PA9",
+          "function": "USART1_TX",
+          "owner": "terminal-tx"
+        },
+        {
+          "pin": "PA10",
+          "function": "USART1_RX",
+          "owner": "terminal-rx"
+        },
+        {
+          "pin": "PB8",
+          "function": "GPIO",
+          "owner": "oled-scl"
+        },
+        {
+          "pin": "PB9",
+          "function": "GPIO",
+          "owner": "oled-sda"
+        },
+        {
+          "pin": "PB0",
+          "function": "GPIO",
+          "owner": "red"
+        },
+        {
+          "pin": "PB1",
+          "function": "GPIO",
+          "owner": "green"
+        },
+        {
+          "pin": "PB5",
+          "function": "GPIO",
+          "owner": "blue"
+        },
+        {
+          "pin": "PA7",
+          "function": "GPIO",
+          "owner": "key"
+        }
+      ],
+      "adc": [
+        {
+          "instance": "ADC1",
+          "group": "regular",
+          "trigger": "TIM3_TRGO",
+          "owner": "capture"
+        }
+      ],
+      "dma": [
+        {
+          "request": "ADC1",
+          "channel": "DMA1_CH1",
+          "owner": "capture"
+        }
+      ],
+      "timers": [
+        {
+          "timer": "TIM2",
+          "channel": 1,
+          "psc": 0,
+          "arr": 47999,
+          "owner": "scope-pwm"
+        },
+        {
+          "timer": "TIM4",
+          "channel": 1,
+          "psc": 2,
+          "arr": 54544,
+          "owner": "tone-baseline"
+        }
+      ]
+    }
+  }
+}

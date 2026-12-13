@@ -1,0 +1,4 @@
+{
+  "source": "if ((uint32_t)(now - start) >= half_period) { start = now; }",
+  "dynamic_period_name": "half_period"
+}

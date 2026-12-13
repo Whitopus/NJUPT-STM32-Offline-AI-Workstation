@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  host-regression:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run 6 host regression suites
+        run: python -X utf8 scripts/run_tests.py
+
+      - name: Smoke test exam project generation
+        run: |
+          python -X utf8 tools/new_delivery.py ci_smoke --extras all
+          if exist work\ci_smoke rmdir /s /q work\ci_smoke
+        shell: cmd
