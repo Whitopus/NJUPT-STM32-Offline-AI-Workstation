@@ -5,7 +5,7 @@
 **面向端侧离线本地部署小模型的南京邮电大学（NJUPT）电赛校初选 · 单片机方向 · 全标准库（SPL，非 HAL）工程工作站**
 
 [![CI](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml/badge.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-blue.svg)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)
 [![MCU](https://img.shields.io/badge/MCU-STM32F103C8T6%20(72MHz)-007EC6.svg)](knowledge/f103c8.json)
 [![Toolchain](https://img.shields.io/badge/Toolchain-Keil%20ARMCC%205.06u7%20%2F%20%E6%A0%87%E5%87%86%E5%BA%93SPL%20(%E9%9D%9EHAL)-orange.svg)](tools/keil_build.py)
 [![Tests](https://img.shields.io/badge/Host%20Tests-7%20Suites%20Passed-brightgreen.svg)](scripts/run_tests.py)
@@ -160,21 +160,21 @@
   git clone https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation.git
   cd NJUPT-STM32-Offline-AI-Workstation
   ```
-- **新手直接下载**：前往右侧 **[Releases (v1.1.0)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)** 下载完整源码 ZIP 解压即可。
+- **新手直接下载**：前往右侧 **[Releases (v1.2.0)](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases)** 下载完整源码 ZIP 解压即可。
 
-### Step 2：安装依赖并验证本地回归（无需 Keil 也能跑通）
+#### Step 2：安装依赖并验证本地回归（无需 Keil 也能跑通）
 ```bash
 pip install -r requirements.txt
 python -X utf8 scripts/run_tests.py
 ```
 
-### Step 3：（可选）按你的硬件形态选择配置
+#### Step 3：（可选）按你的硬件形态选择配置
 ```powershell
 # 若你使用一体化学习板，或 OLED 采用杜邦线飞线（未遮挡 PB5~PB7）：
 Copy-Item board_profiles\learning_board_c8t6.json board_profile.json
 ```
 
-### Step 4：开考三步命令
+#### Step 4：开考三步命令
 ```bash
 # 1. 创建新题工程（按需勾选外设积木，全选可加 --extras all）
 python -X utf8 tools/start_exam.py --name 2027_exam
@@ -186,7 +186,7 @@ cd work/2027_exam
 python -X utf8 verify_step.py
 ```
 
-### Step 5：（可选）增强资料与离线串口助手
+#### Step 5：（可选）增强资料与离线串口助手
 - **ST 官方手册离线全文检索**：按 [knowledge/official/README.md](knowledge/official/README.md) 下载 PDF 后运行 `pdf_lookup.py index`；
 - **南邮校徽 OLED 图标**：按 [knowledge/assets/README.md](knowledge/assets/README.md) 放入 `njupt_logo.png` 启用 `--icon njupt`（未放图自动降级矢量盾牌）；
 - **推荐离线串口助手**：开源单文件工具 `Conductance-lab/SerialWeb`（AGPL-3.0，未内置在本仓）、`SSCOM` 或 `VOFA+`。
@@ -253,6 +253,6 @@ NJUPT-STM32-Offline-AI-Workstation/
 > - **框架能帮你少走弯路**：`阶段卡分治` + `OLED 像素预审` + `硬件硬门禁` + `标准库积木` 这套底座设计，能帮你避开绝大多数低级返工坑。
 > - **二次打磨发挥最大威力**：请结合自身软硬件条件酌情修改、持续优化，更快、更稳、更好地完成南邮电赛校初选（单片机方向）！
 
-- **Releases 资产**：[Releases 页面](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases) 提供完整源码包与轻量考前速查包 `NJUPT-STM32-Contest-CheatSheet-v1.1.0.zip`（含一页纸流程卡、硬件/仪器防烧档案、考纲真题汇编、三模型调参指南与多板型适配指南）。
+- **Releases 资产**：[Releases 页面](https://github.com/Whitopus/NJUPT-STM32-Offline-AI-Workstation/releases) 提供完整源码包与轻量考前速查包 `NJUPT-STM32-Contest-CheatSheet-v1.2.0.zip`（含一页纸流程卡、硬件/仪器防烧档案、考纲真题汇编、三模型调参指南、多板型适配与 AI 二次改造专栏）。
 - **开源协议**：本项目自研工具、积木与文档采用 [MIT License](LICENSE)；第三方库（ST SPL / ARM CMSIS 等）归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - **合规声明**：本项目仅用于**校内电赛合规离线备赛与嵌入式工程学习**，请严格遵守当届竞赛组委会关于自带模板与离线工具的参赛规定。
