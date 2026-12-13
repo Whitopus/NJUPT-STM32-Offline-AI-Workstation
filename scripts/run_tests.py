@@ -12,6 +12,7 @@ SUITES = [
     "tests/test_oled_tools.py",
     "tests/test_workstation.py",
     "tests/test_dma_lookup.py",
+    "tests/test_board_profile.py",
 ]
 
 

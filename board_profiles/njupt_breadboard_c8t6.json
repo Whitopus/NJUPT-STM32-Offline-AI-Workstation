@@ -1,0 +1,8 @@
+{
+  "name": "njupt-breadboard-c8t6",
+  "description": "STM32F103C8T6 最小系统板 + 面包板散件拼装（OLED 直插 PB8/PB9 物理遮挡 PB3~PB7）",
+  "mcu_family": "STM32F103C8",
+  "oled_blocks_pb5_pb7": true,
+  "has_onchip_dac": false,
+  "rgb_active_low": true
+}

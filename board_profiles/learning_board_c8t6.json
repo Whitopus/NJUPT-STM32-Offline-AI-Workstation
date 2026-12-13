@@ -1,0 +1,8 @@
+{
+  "name": "learning-board-c8t6",
+  "description": "通用 STM32F103C8T6 一体化学习板或飞线 OLED 面包板（PB5~PB7 与 TIM4 可用，无片内 DAC）",
+  "mcu_family": "STM32F103C8",
+  "oled_blocks_pb5_pb7": false,
+  "has_onchip_dac": false,
+  "rgb_active_low": true
+}

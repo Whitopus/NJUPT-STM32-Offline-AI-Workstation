@@ -1,0 +1,8 @@
+{
+  "name": "stm32f103rc-hd",
+  "description": "大容量 STM32F103RCT6 / ZET6 开发板（PB5~PB7 可用，具备片内 DAC 与 TIM6/TIM7）",
+  "mcu_family": "STM32F103RC",
+  "oled_blocks_pb5_pb7": false,
+  "has_onchip_dac": true,
+  "rgb_active_low": true
+}

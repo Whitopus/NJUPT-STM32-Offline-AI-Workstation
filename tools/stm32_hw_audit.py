@@ -12,6 +12,7 @@ from c_source import active_c, closing_delimiter, if_arms, function_spans, int_l
 from oled_preview import (_estimate_fmt_lengths, _iter_c_top_scopes, _parse_c_string_literal,
                           audit_oled_source, format_argument_count)
 from wiring_guide import ADC1_DRIVER_CALLS, FT_ECHO_PINS, keymatrix_arrays, parse_wiring
+from board_profile import load_board_profile
 from new_delivery import check_flashstore_layout
 from file_io import decode_text
 from user_sources import user_sources, legacy_bench
@@ -821,7 +822,8 @@ def _channel_failures(src: str) -> list[str]:
     return failures
 
 
-def audit_main_c(main_c: Path, *, divided_echo_pins: tuple[str, ...] = ()) -> list[str]:
+def audit_main_c(main_c: Path, *, divided_echo_pins: tuple[str, ...] = (), board_profile: dict | None = None) -> list[str]:
+    profile = board_profile if board_profile is not None else load_board_profile()
     fails = []
     source = user_sources(main_c)
     if not main_c.read_bytes().endswith(b"\n"):
@@ -885,11 +887,11 @@ def audit_main_c(main_c: Path, *, divided_echo_pins: tuple[str, ...] = ()) -> li
 
     if re.search(r"GPIOA\s*,\s*GPIO_Pin_(13|14|15)\b", src) or re.search(r"GPIOB\s*,\s*GPIO_Pin_(3|4)\b", src):
         fails.append("FAIL HW_FORBIDDEN_SWD_JTAG_PIN: 禁止占用 SWD/JTAG 引脚 (PA13/PA14/PA15/PB3/PB4)，请改用 PB10~PB15 或 PA1~PA6")
-    if re.search(r"GPIOB\s*,\s*GPIO_Pin_(5|6|7)\b", src) or re.search(r"\bPwmOut_Init\s*\([^;]*\bTIM4\b", src):
+    if profile.get("oled_blocks_pb5_pb7", True) and (re.search(r"GPIOB\s*,\s*GPIO_Pin_(5|6|7)\b", src) or re.search(r"\bPwmOut_Init\s*\([^;]*\bTIM4\b", src)):
         fails.append("FAIL HW_OLED_BLOCKED_PIN: PB5/PB6/PB7 (及 TIM4) 被 OLED 模块物理遮挡无法接线，请改用 PA6/PA1 (无源蜂鸣器) 或 PB0/PB1/PB10 (正赛共阳 RGB)")
 
     fails.extend(audit_duplicate_pins(clean))
-    wiring = parse_wiring(source, divided_echo_pins=divided_echo_pins, legacy=legacy_bench(main_c))
+    wiring = parse_wiring(source, divided_echo_pins=divided_echo_pins, legacy=legacy_bench(main_c), board_profile=profile)
     for port in wiring["missing_gpio_clocks"]:
         fails.append(f"FAIL HW_GPIO_CLOCK_MISSING: GPIO_Init({port}, ...) 未见用户代码开启 RCC_APB2Periph_{port}")
     it = main_c.parent / "stm32f10x_it.c"
@@ -991,7 +993,8 @@ def audit_main_c(main_c: Path, *, divided_echo_pins: tuple[str, ...] = ()) -> li
                 if not reset_between:
                     line = src.count("\n", 0, base + later) + 1
                     fails.append(f"FAIL HW_SHARED_PERIOD_GATE: L{line} {gate} 同一路径用于不同周期 {first}/{second} ms")
-    if re.search(r"\b(?:DAC_(?:Init|Cmd|SetChannel[12]Data|DMACmd|SoftwareTriggerCmd)|RCC_APB1Periph_DAC|TIM[5678]|RCC_APB1Periph_TIM[567]|RCC_APB2Periph_TIM8|ADC3|UART[45])\b|\bDAC\s*->", src):
+    if (not profile.get("has_onchip_dac", False)
+            and re.search(r"\b(?:DAC_(?:Init|Cmd|SetChannel[12]Data|DMACmd|SoftwareTriggerCmd)|RCC_APB1Periph_DAC|TIM[5678]|RCC_APB1Periph_TIM[567]|RCC_APB2Periph_TIM8|ADC3|UART[45])\b|\bDAC\s*->", src)):
         fails.append("FAIL HW_MCU_MISSING_PERIPH: STM32F103C8(MD) 无片内 DAC/TIM5..8/ADC3/UART4..5，请改用 WaveGen(PWM+RC/SPI DAC)")
 
     km_pins = {p for _, pins in keymatrix_arrays(clean, defs) for p in pins if p}
@@ -1180,6 +1183,7 @@ def main() -> int:
     parser.add_argument("--warn-only", action="store_true", help="保留 FAIL/WARN 文本，规则命中仍返回 0")
     parser.add_argument("--echo-divided", action="append", default=[], type=str.upper, metavar="PIN",
                         help="已实测经分压/电平转换后不超过 VDDA 的 Echo 引脚，可重复")
+    parser.add_argument("--profile", default=None, help="可选板型配置文件路径（默认加载内置考场配置）")
     args = parser.parse_args()
 
     proj_dir = Path(args.proj_dir)
@@ -1190,7 +1194,8 @@ def main() -> int:
     if any(not re.fullmatch(r"P[AB](?:[0-9]|1[0-5])", pin) for pin in args.echo_divided):
         parser.error("--echo-divided 需要 PA0..PB15 形式的引脚名")
     try:
-        fails = audit_main_c(main_c, divided_echo_pins=tuple(args.echo_divided))
+        profile = load_board_profile(args.profile)
+        fails = audit_main_c(main_c, divided_echo_pins=tuple(args.echo_divided), board_profile=profile)
         warns = collect_oled_warnings(main_c)
     except (OSError, UnicodeError) as error:
         print(f"FAIL HW_SOURCE_READ: {error}")

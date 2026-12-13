@@ -10,6 +10,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from file_io import write_text_atomic
+from board_profile import load_board_profile
 from user_sources import user_sources, raw_spl, legacy_bench
 from c_source import active_c, int_literal, iter_calls, mask_c, object_macros, resolve_token, split_args
 
@@ -43,11 +44,12 @@ def keymatrix_arrays(code: str, defs: dict[str, str]):
         yield m[1], pins
 
 
-def project_wiring(main_c: Path, *, divided_echo_pins: tuple[str, ...] = ()) -> dict:
-    return parse_wiring(user_sources(main_c), divided_echo_pins=divided_echo_pins, legacy=legacy_bench(main_c))
+def project_wiring(main_c: Path, *, divided_echo_pins: tuple[str, ...] = (), board_profile: dict | None = None) -> dict:
+    return parse_wiring(user_sources(main_c), divided_echo_pins=divided_echo_pins, legacy=legacy_bench(main_c), board_profile=board_profile)
 
 
-def parse_wiring(src: str, *, divided_echo_pins: tuple[str, ...] = (), legacy: frozenset[str] = frozenset()) -> dict:
+def parse_wiring(src: str, *, divided_echo_pins: tuple[str, ...] = (), legacy: frozenset[str] = frozenset(), board_profile: dict | None = None) -> dict:
+    profile = board_profile if board_profile is not None else load_board_profile()
     code = active_c(src)
     clean = mask_c(code, literals=True)
     candidates = object_macros(code)
@@ -85,7 +87,9 @@ def parse_wiring(src: str, *, divided_echo_pins: tuple[str, ...] = (), legacy: f
         items.append({
             "device": "0.96寸白色 OLED (SSD1306)",
             "pins": {"SCL": "PB8", "SDA": "PB9", "VCC": "3.3V", "GND": "GND"},
-            "guide": "物理遮挡 PB3~PB7 且停用 TIM4，切勿在 PB3~PB7 插任何线。",
+            "guide": ("物理遮挡 PB3~PB7 且停用 TIM4，切勿在 PB3~PB7 插任何线。"
+                      if profile.get("oled_blocks_pb5_pb7", True)
+                      else "若采用杜邦线连接或学习板独立接口，请以实际板载原理图核对 PB8/PB9。"),
         })
         add_pin("PB8", "OLED_SCL")
         add_pin("PB9", "OLED_SDA")
@@ -415,14 +419,14 @@ def parse_wiring(src: str, *, divided_echo_pins: tuple[str, ...] = (), legacy: f
             items.append({"device": "第二串口 (USART2)", "pins": {"TX": "PA2", "RX": "PA3"}, "guide": "按实参设置波特率；TX/RX 交叉、共地。"})
 
     missing = raw_spl(clean, defs, add_pin, add_timer, items, confirmations)
-    reserved = RESERVED_PINS
+    reserved = RESERVED_PINS if profile.get("oled_blocks_pb5_pb7", True) else (RESERVED_PINS - {"PB5", "PB6", "PB7"})
     old_pins = legacy.intersection(pin_owners)
     if "TIM4" in legacy and "TIM4(硬件定时器)" in pin_owners:
         old_pins = old_pins | {"TIM4"}
     if old_pins:
         reserved = reserved - old_pins
         confirmations.append(f"旧 BENCH 明示 {'/'.join(sorted(old_pins))}，正赛 OLED 遮挡，禁止照搬。")
-    if "TIM4(硬件定时器)" in pin_owners and "TIM4" not in legacy:
+    if profile.get("oled_blocks_pb5_pb7", True) and "TIM4(硬件定时器)" in pin_owners and "TIM4" not in legacy:
         invalid.append({"pin": "TIM4", "owners": ["正赛 OLED 遮挡"]})
     conflicts = [
         {"pin": pin, "owners": owners}
@@ -462,6 +466,7 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
     parser.add_argument("--echo-divided", action="append", default=[], type=str.upper, metavar="PIN",
                         help="已实测经分压/电平转换后不超过 VDDA 的 Echo 引脚，可重复")
+    parser.add_argument("--profile", default=None, help="可选板型配置文件路径（默认加载内置考场配置）")
     args = parser.parse_args()
     if args.json and args.out:
         parser.error("--json 和 --out 不能同时使用")
@@ -476,7 +481,8 @@ def main() -> int:
         return 2
 
     try:
-        data = project_wiring(main_c, divided_echo_pins=tuple(args.echo_divided))
+        profile = load_board_profile(args.profile)
+        data = project_wiring(main_c, divided_echo_pins=tuple(args.echo_divided), board_profile=profile)
     except (OSError, UnicodeError) as error:
         print(f"读取接线源码失败：{error}", file=sys.stderr)
         return 2

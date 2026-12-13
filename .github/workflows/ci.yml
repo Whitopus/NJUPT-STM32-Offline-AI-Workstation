@@ -11,21 +11,24 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
-      - name: Run 6 host regression suites
+      - name: Run 7 host regression suites
         run: python -X utf8 scripts/run_tests.py
 
       - name: Smoke test exam project generation
         run: |
-          python -X utf8 tools/new_delivery.py ci_smoke --extras all
-          if exist work\ci_smoke rmdir /s /q work\ci_smoke
+          python -X utf8 tools/start_exam.py --name ci-smoke --extras all --no-clip --skip-check
+          if not exist work\ci-smoke\Project.uvprojx exit /b 1
+          if not exist work\ci-smoke\KIT_API.md exit /b 1
+          if exist work\ci-smoke rmdir /s /q work\ci-smoke
+          if exist validation\contest-sbq\ci-smoke rmdir /s /q validation\contest-sbq\ci-smoke
         shell: cmd
