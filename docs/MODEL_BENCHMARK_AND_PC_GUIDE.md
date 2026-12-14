@@ -75,7 +75,7 @@
 | **推理** | `topKSampling` | `20` | 配合温度稳定代码输出 |
 | **推理** | `reasoning.budgetTokens` | **`4096`（勾选）** | **核心防超时开关**：防止模型在思考链里无限打转耗尽 90 分钟考场时间 |
 | **加载** | `autoFit` | `false` | 手动锁定卸载比例，避免自动拟合波动 |
-| **加载** | `contextLength` | **`65536`**（极限 `98304`） | 考场推荐 `65536` 兼顾速度与显存安全 |
+| **加载** | `contextLength` | **≥ `65536`**（本机实测 `65536` / `98304`） | **建议不低于 64k、能高则高**：64k 基本无压缩，128k 基本完全不压缩；防 `compact` 浪费大量考场时间（结合硬件与 KV `q8_0` 等参数权衡） |
 | **加载** | `offloadRatio` | `1.0` | 非专家主干层优先全放 GPU |
 | **加载** | `numCpuExpertLayersRatio` | **`0.82`** | 将 82% MoE 专家层卸载到 DDR5 内存，保住 12 GB 显存不溢出 |
 | **加载** | `kCacheQuantizationType` / `vCacheQuantizationType` | **`q8_0`**（勾选） | KV Cache 8-bit 量化，长上下文显存减半且精度无感 |
@@ -88,12 +88,18 @@
 
 ## 六、给未来使用者：不同电脑配置的模型选择梯度与调参建议
 
+> [!IMPORTANT]
+> **上下文长度与防 `compact` 黄金准则**
+> - **建议不低于 `64k (65536)`，在硬件与模型其他参数（KV `q8_0` 量化、MoE 卸载比例）允许时能高则高**：`64k` 基本无压缩，`128k (131072)` 已基本完全不压缩。
+> - **为什么要防 `compact`？** 一旦触发上下文压缩，不仅会丢失前文细节，更会在 90 分钟考场里白白浪费大量重新总结、重读文件与重算 KV Cache 的时间。
+> - **与工作流的配合**：正因如此，本工作站才设计了 **「`PLAN` 会话直接一次性输入完整全部题目 → 落盘 `ARCH.md` → `DO` 按任务分空白会话逐个完成」** 的流程，从根源把单会话上下文压到最低。
+
 | 你的电脑配置 | 推荐模型与量化 | 关键加载 / 推理参数 | 预期体验与建议 |
 |---|---|---|---|
-| **6 GB VRAM / 集显 + 16 GB RAM**（轻薄本） | `8B–14B` 级别 `Q4_K_M`（如 Qwen 系列 8B/14B） | `contextLength = 32768`，`budgetTokens = 2048`，KV `q8_0` | 轻快不卡顿；**务必严格执行每做 1 题新开 1 个空白会话**，靠本仓阶段卡弥补小模型长程记忆 |
-| **8 GB VRAM + 16–24 GB RAM**（主流游戏本） | 16 GB RAM 选 `14B Q4_K_M`；24 GB RAM 可试 `35B-A3B Q3_K_M / UD-Q3_K_XL` | `35B-A3B`：`numCpuExpertLayersRatio = 0.88~0.92`，`contextLength = 32768~49152`，`budgetTokens = 4096` | 24 GB 内存跑 3-bit MoE 需关闭浏览器等后台大户 |
-| **12 GB VRAM + 32 GB RAM**（作者同档） | **`Qwen4-35B-A3B-UD-Q4_K_M`** | 直接套用第五节定案参数（`0.82` / `65536` / `q8_0` / `MTP=3` / `4096`） | 约 `49 tok/s`，加载 `10 s`，考场黄金甜点档 |
-| **16–24+ GB VRAM + 32–64 GB RAM**（或 Mac 36–64 GB 统一内存） | `Qwen4-35B-A3B` `UD-Q4_K_M` 或 `Q6_K` | 将 `numCpuExpertLayersRatio` 降至 `0.20~0.50`（24GB+ VRAM 或 Mac 可全量驻留），`contextLength = 65536~98304` | 生成速率可进一步提升，长上下文余量充裕 |
+| **6 GB VRAM / 集显 + 16 GB RAM**（轻薄本） | `8B–14B` 级别 `Q4_K_M`（如 Qwen 系列 8B/14B） | 优先开 KV `q8_0` 争取 `contextLength = 65536`（内存吃紧时降 `32768～49152`），`budgetTokens = 2048` | 轻快不卡顿；**务必严格执行每做 1 题新开 1 个空白会话**，防触发 `compact` |
+| **8 GB VRAM + 16–24 GB RAM**（主流游戏本） | 16 GB RAM 选 `14B Q4_K_M`；24 GB RAM 可试 `35B-A3B Q3_K_M / UD-Q3_K_XL` | `35B-A3B`：`numCpuExpertLayersRatio = 0.88～0.92`，优先 `contextLength = 65536`（配 KV `q8_0`），`budgetTokens = 4096` | 24 GB 内存跑 3-bit MoE 需关闭浏览器等后台大户 |
+| **12 GB VRAM + 32 GB RAM**（作者同档） | **`Qwen4-35B-A3B-UD-Q4_K_M`** | 直接套用第五节定案参数（`0.82` / `65536～98304` / `q8_0` / `MTP=3` / `4096`） | 约 `49 tok/s`，加载 `10 s`，`64k～96k` 基本不触发 `compact` |
+| **16–24+ GB VRAM + 32–64 GB RAM**（或 Mac 36–64 GB 统一内存） | `Qwen4-35B-A3B` `UD-Q4_K_M` 或 `Q6_K` | 将 `numCpuExpertLayersRatio` 降至 `0.20～0.50`（24GB+ VRAM 或 Mac 可全量驻留），`contextLength = 98304～131072` (`128k`) | `128k` 基本完全不压缩，生成速率与长上下文余量极充裕 |
 
 ---
 

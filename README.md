@@ -71,7 +71,7 @@
 |---|---|---|
 | **硬件实物** | **`STM32F103C8T6` 蓝板 + 830 孔面包板 + 散件手动拼装** | **非固定成品学习板**；0.96" 4 针白色 OLED 直插 `PB8/PB9`（物理遮挡 `PB3～PB7`）；配 `ST-Link V2`、`CH340`、4 脚直插共阳 RGB、`HC-SR04`、`V225` DHT11、有源/无源蜂鸣器、`MH` 4×4 矩阵键盘等 |
 | **PC 算力平台** | `Intel Core Ultra 9 275HX` (24C24T) + **`32 GB DDR5-6400`** + **`RTX 5070 Ti Laptop (12 GB VRAM)`** + 1 TB NVMe SSD | Windows 11 + Keil MDK 5 (`ARMCC 5.06u7`) + Python 3.12 |
-| **端侧离线 AI** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | **上下文 / 思考**：`ctx 65536` · `budget 4096`<br/>**卸载 / 加速**：`cpuExpert 0.82` · `KV q8_0` · `MTP 3`<br/>**通用性**：兼容任意支持终端调用的 Coding Agent |
+| **端侧离线 AI** | **[LM Studio Bionic](https://lmstudio.ai/docs/bionic)** + **[Qwen4-35B-A3B-UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** | **上下文 / 思考**：`ctx ≥64k`（能高则高防 `compact`，128k 几乎零压缩）· `budget 4096`<br/>**卸载 / 加速**：`cpuExpert 0.82` · `KV q8_0` · `MTP 3`<br/>**通用性**：兼容任意支持终端调用的 Coding Agent |
 
 ### 本机 Bionic 三模型真实日志对比（3,100+ 轮实测，仅作参考）
 
@@ -127,6 +127,9 @@
     <img alt="90 分钟全断网考场受控闭环架构图" src="docs/assets/workflow_dark.svg" width="100%" />
   </picture>
 </p>
+
+> [!TIP]
+> **流程设计心法**：在 `PLAN` 会话**直接一次性输入完整全部题目**统盘规划并落盘 `ARCH.md`，随后每做 1 个任务新开 1 个空白 `DO` 会话——配合 **≥ 64k 上下文**（能高则高），彻底避免触发 `compact`（上下文压缩）浪费宝贵的 90 分钟考场时间。
 
 <details>
 <summary><b>🖼️ 点击展开：内置 10 套 OLED 排版蓝图 1:1 像素级预览</b></summary>
