@@ -81,7 +81,7 @@
 ### 场景 5：迁移到其他 AI 客户端（Claude Code / Codex / Cursor / Ollama）
 - **适用情况**：你不使用 LM Studio Bionic，而是使用其他支持终端工具的本地或云端 Coding Agent。
 - **涉及文件**：`bionic/stm32-offline-workstation/SKILL.md`、`tools/new_delivery.py`。
-- **操作建议**：将工程生成目录 `work/<题名>/.agents/skills/stm32-contest-router/SKILL.md` 的内容软链接或复制到你所用客户端的规则文件（如 `CLAUDE.md`、`AGENTS.md`、`.cursorrules`），即可无缝复用全套 `PLAN -> 确认 -> DO -> FIX` 阶段卡路由。
+- **操作建议**：将工程生成目录 `work/<题名>/.agents/skills/stm32-contest-router/SKILL.md` 的内容软链接或复制到你所用客户端的规则文件（如 `CLAUDE.md`、`AGENTS.md`、`.cursorrules`），即可无缝复用全套 `PLAN -> 确认 -> DO -> FIX` 阶段卡路由。若追求更极限的 MoE 本地推理吞吐，可将后端替换为 [Strata](https://github.com/Niko1221/Strata) 暴露的 OpenAI 兼容本地接口（`/v1/chat/completions`）对接各类 Coding Agent（详见 [MODEL_BENCHMARK_AND_PC_GUIDE.md](MODEL_BENCHMARK_AND_PC_GUIDE.md) 第七节）。
 
 ### 场景 6：考前自建「红队压测 + 计时模拟」闭环
 - **操作建议**：拿 [PAST_EXAMS_AND_SYLLABUS.md](PAST_EXAMS_AND_SYLLABUS.md) 中的 2024～2026 真题，在断网状态下用 `start_exam.py` 建题限时 90 分钟实操一遍；每发现一处工具误报、漏报或 AI 规划耗时过长的环节，就按**场景 4**在考前修掉，把考场风险压到最低。

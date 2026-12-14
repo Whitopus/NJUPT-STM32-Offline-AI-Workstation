@@ -83,6 +83,7 @@
 
 > 🔗 **快捷跳转与调参指南**：
 > - **[📊 完整本机实测报告与不同电脑配置选型指南](docs/MODEL_BENCHMARK_AND_PC_GUIDE.md)**（含 6GB/8GB/12GB/16GB+ 显存分档推荐参数）
+> - **进阶提速可选**：8GB～16GB 显存且内存 ≥32GB 的进阶玩家，可评估使用 [Strata](https://github.com/Niko1221/Strata)（MoE 三级专家缓存引擎）进一步加速 `Qwen4-35B-A3B`，适用条件见 [基准指南第七节](docs/MODEL_BENCHMARK_AND_PC_GUIDE.md#七进阶加速可选方案使用-strata-加速-qwen4-35b-a3b)。
 > - [Qwen4 GitHub](https://github.com/QwenLM/Qwen4) · [Unsloth Qwen4-35B-A3B GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [Unsloth 本地部署指南](https://unsloth.ai/docs/models/qwen4) · [LM Studio](https://lmstudio.ai) · [Bionic 文档](https://lmstudio.ai/docs/bionic)
 
 ---

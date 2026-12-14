@@ -15,6 +15,7 @@
 | **LM Studio 官网** | [lmstudio.ai](https://lmstudio.ai) | 本地大模型运行时与桌面客户端 |
 | **LM Studio Bionic 文档** | [lmstudio.ai/docs/bionic](https://lmstudio.ai/docs/bionic) | 本工作站使用的本地编码 Agent 客户端文档 |
 | **LM Studio GitHub** | [github.com/lmstudio-ai](https://github.com/lmstudio-ai) | 官方 CLI (`lms`) 与公开生态仓库 |
+| **Strata (MoE 加速引擎)** | [github.com/Niko1221/Strata](https://github.com/Niko1221/Strata) · [stratallm.org](https://stratallm.org) | 面向显存受限 MoE 分层缓存的进阶本地推理引擎（OpenAI API 兼容） |
 
 ---
 
@@ -93,3 +94,24 @@
 | **8 GB VRAM + 16–24 GB RAM**（主流游戏本） | 16 GB RAM 选 `14B Q4_K_M`；24 GB RAM 可试 `35B-A3B Q3_K_M / UD-Q3_K_XL` | `35B-A3B`：`numCpuExpertLayersRatio = 0.88~0.92`，`contextLength = 32768~49152`，`budgetTokens = 4096` | 24 GB 内存跑 3-bit MoE 需关闭浏览器等后台大户 |
 | **12 GB VRAM + 32 GB RAM**（作者同档） | **`Qwen4-35B-A3B-UD-Q4_K_M`** | 直接套用第五节定案参数（`0.82` / `65536` / `q8_0` / `MTP=3` / `4096`） | 约 `49 tok/s`，加载 `10 s`，考场黄金甜点档 |
 | **16–24+ GB VRAM + 32–64 GB RAM**（或 Mac 36–64 GB 统一内存） | `Qwen4-35B-A3B` `UD-Q4_K_M` 或 `Q6_K` | 将 `numCpuExpertLayersRatio` 降至 `0.20~0.50`（24GB+ VRAM 或 Mac 可全量驻留），`contextLength = 65536~98304` | 生成速率可进一步提升，长上下文余量充裕 |
+
+---
+
+## 七、进阶加速可选方案：使用 Strata 加速 `Qwen4-35B-A3B`
+
+> [!NOTE]
+> 本节基于公开社区资料与 [Strata](https://github.com/Niko1221/Strata) 官方文档整理（作者 2027 实考使用的是 LM Studio Bionic），**仅供具备折腾能力且赛前时间充裕的进阶玩家参考**。切忌在考前临时更换推理引擎，务必提前在断网环境下实测稳定后再带入考场。
+
+### 1. 为什么 Strata 对 `Qwen4-35B-A3B` 有加速潜力？
+`Qwen4-35B-A3B` 虽然每次仅激活约 3B 参数，但完整权重中还包含约 **20B 稀疏 Engram 表**与 **2B 原生 MTP 投机头**。当显存小于完整权重时，常规卸载容易受限于内存带宽；而 **Strata** 针对 MoE 架构做了专项优化：
+- **三级分层与动态热点缓存（`--expert-cache auto`）**：将高频热点专家常驻显存，冷门专家与 Engram 表留在系统内存或 NVMe SSD 按需流式调度；
+- **原生 MTP 投机解码 + 专用几何路径**：直接利用 `Qwen4` 内置 `nextn_predict_layers` 提升 Decode 吞吐；
+- **实际效果参考**：公开社区在显存受限的 MoE Offload 场景下实测，Strata 的 Decode 速率相比基线 `llama.cpp` 卸载路径可提升约 **50%～60%+**（但长上下文 Prefill 仍受 PCIe 与内存带宽制约）。
+
+### 2. 谁适合用 Strata vs 谁继续用 Bionic 更稳？
+
+| 人群分类 | 建议方案 | 理由与前提条件 |
+|---|---|---|
+| **进阶玩家（8GB～16GB 显存 + ≥32GB 内存 + NVMe SSD）** | **可尝试 Strata** | 希望把 `Qwen4-35B-A3B` 的 Decode 速率进一步榨干，或 8GB 显存想越级跑 35B MoE；可通过其 OpenAI 兼容接口（`/v1/chat/completions`）对接各类 Coding Agent |
+| **求稳 / 临近开考 / 图形界面党** | **继续用 LM Studio Bionic** | 开箱即用、零编译折腾；作者本机 Bionic 约 `49 tok/s` 已完全满足 90 分钟考场需求 |
+| **轻薄本（≤16GB 内存或非 NVMe SSD）** | **不建议硬上 35B MoE** | 即使使用 Strata 仍会因内存/盘抖动掉速，建议直接选用 8B～14B `Q4_K_M` 模型 |
